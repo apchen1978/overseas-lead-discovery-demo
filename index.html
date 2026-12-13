@@ -26,7 +26,7 @@
       color: var(--ink);
       line-height: 1.5;
     }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 18px 60px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 18px 60px; position: relative; }
     header { text-align: center; padding: 8px 0 20px; }
     .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); }
     h1 { font-size: 30px; margin: 10px 0 6px; letter-spacing: -0.01em; }
@@ -116,7 +116,8 @@
     .group-title h2 { margin: 0; font-size: 18px; }
     .group-title span { font-size: 13px; color: var(--muted); }
     .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; scroll-margin-top: 16px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; scroll-margin-top: 76px; }
+    .mode-screen, .mode-card, #view-sample, #view-own, #view-gap, .matrix-wrap { scroll-margin-top: 76px; }
     .card.tier-HOLD { border-color: #e0c0b8; }
     .card.tier-EXCLUDE { border-color: #cfc8c3; background: #fbfaf9; }
     .card-head { padding: 14px 16px 10px; }
@@ -132,6 +133,14 @@
     .tag.tier-HOLD { background: #f6e4e0; color: var(--bad); }
     .tag.tier-EXCLUDE { background: #e6e3e0; color: #5a4a44; }
     .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .tag.barrier { background: #eef1ea; color: var(--ink); }
+    .evidence-front { margin: 2px 16px 8px; padding: 10px 12px; border-radius: 10px; background: #fafbf7; border: 1px solid #e6eae0; display: grid; gap: 8px; font-size: 13px; }
+    .evidence-front strong { display: block; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    .evidence-front p { margin: 0; color: var(--ink); line-height: 1.48; }
+    .own-source-tips { margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; background: var(--bone); border: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+    .own-source-tips strong { display: block; color: var(--forest); margin-bottom: 4px; }
+    .own-source-tips ul { margin: 0; padding-left: 18px; }
+    .own-source-tips li { margin: 3px 0; }
     .first-move { margin: 10px 16px 6px; padding: 9px 11px; border-left: 3px solid var(--amber); background: #fbf7ee; color: var(--forest); font-size: 13px; font-weight: 700; }
     .card.tier-EXCLUDE .first-move { border-left-color: #8a7c76; background: #f1eeeb; color: #4a3f3a; }
     .fits { padding: 0 16px 8px; font-size: 13px; }
@@ -302,7 +311,7 @@
     .portfolio-nav a:focus-visible { outline: 2px solid #a05a10; outline-offset: 3px; }
     .portfolio-nav .pos { color: #5c6b62; }
     .portfolio-nav .links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-    @media (min-width: 641px) { html { scroll-padding-top: 64px; } .portfolio-nav { position: sticky; top: 0; z-index: 100; } }
+    @media (min-width: 641px) { html { scroll-padding-top: 76px; } .portfolio-nav { position: sticky; top: 0; z-index: 100; } }
   </style>
 </head>
 <body>
@@ -385,6 +394,7 @@
       </section>
       <section class="own-step" aria-labelledby="own-step2">
         <h3 id="own-step2"></h3>
+        <div class="own-source-tips" id="own-source-tips"></div>
         <div class="own-actions">
           <button type="button" class="own-btn" id="own-add"></button>
           <button type="button" class="own-btn" id="own-sample"></button>
@@ -436,7 +446,7 @@
         sub: "名單不是越長越好：每個值得談的買家，都要說得出理由。",
         scenarioLabel: "示範情境",
         scenario: "一家示範用的出口商，想打開歐洲、北美與中東市場。它沒有現成名單，也不知道先找誰。下面是第一批示範候選，呈現這個做法會產出什麼（公司名稱為虛構，內容為代表性重建）：哪些值得先接觸、哪些要先查證、哪些先放下，每一家都附理由。",
-        capabilityNote: "這類工作可結合公開網頁研究、公司資料補充與自動分類。本例展示的是公開網頁證據，由人檢查判讀與未知之處；未指明使用特定付費資料庫。",
+        capabilityNote: "這類工作可結合公開網頁研究、公司資料補充與自動分類。本例展示的是預先整理的公開網頁證據（頁面本身不會上網搜尋），由人檢查判讀與未知之處；未指明使用特定付費資料庫。",
         flow1: "44 家候選", flow2: "依證據篩選", flow3: "優先候選", flow4: "核對矛盾證據", flow5: "補充產業脈絡", flow6: "收斂候選名單",
         disclosureTitle: "資料揭露",
         disclosureBody: "沒有證據支持的資訊，不會當成事實呈現。頁面使用匿名化的代表性資料，並展示如何查核公開網頁證據；其中也包含模擬與領域學習資料。國家只是代表性標示，不對應任何真實公司。R9–R12 是示範用的「被篩除典型」，用來展示篩選會排除什麼，不是從 44 家候選中抽出的公司。市場層屬領域學習，使用前須逐項查證。真實名單命中率尚未實測；未聯絡這些公司，也不宣稱已被商業採用。",
@@ -470,6 +480,19 @@
           HOLD: "下一步：現階段不投入：{reasons}。",
           EXCLUDE: "不投入，也不匯出：{reasons}。",
         },
+        engageMoves: {
+          R1: "下一步：先釐清「哪些 SPC/LVT 系列委外亞洲生產、哪些自產」，並預先對齊英國合規文件再約談。",
+          R2: "下一步：大型多品類通路重視品類空缺與第二貨源，切入先對齊產品線缺口與美國合規要求。",
+          R3: "下一步：直接進口大零售商看重產能、驗廠與交期紀錄——備齊工廠能力證明與美國認證再接觸。",
+          R4: "下一步：善用其現有中國辦公室採購窗口，以「壁材＋地板補線組合」切入並同步核對英國市場項目。",
+        },
+        frontWhy: "關鍵支持線索", frontWatch: "要注意／矛盾之處",
+        ownTipsTitle: "手上還沒有公司名單？3 個公開來源快速撈出 3–5 家來測（本頁不代搜）",
+        ownTips: [
+          "近兩年同品類國際展會參展／買家名錄（優先找寫明 Importer / Distributor 的商家）",
+          "目標市場品牌官網型錄頁（觀察產品價位空缺，順手濾掉純製造工廠）",
+          "公司 About / Sourcing / Sustainability 公開頁面（確認有無海外或亞洲供應鏈描述）",
+        ],
         noExport: "不提供匯出：這筆被閘門排除，不應交給商務決策工作台。",
         cols: { account: "公司", country: "國家", tier: "分層", why: "主要原因", barrier: "進入門檻", currency: "幣別" },
         marketTitle: "市場層 · 領域學習（使用前須逐項查證）", country: "國家", currency: "幣別",
@@ -481,7 +504,7 @@
         nextPathLink: "接著看：海外市場與商業判斷 ↗", nextLink: "與 Paul 討論真實問題 ↗",
         footStrong: "找到公司，不等於找到值得優先開發的買家。", footBody: "每項判斷都附有來源；未知之處會明確標示。從公開網頁找資料、核對證據與矛盾，再由人做商業判斷。",
         buyer: "買方契合", category: "品類契合", import: "進口開放度", asia: "亞洲採購", barrier: "進入門檻",
-        export: "匯出工作台提案 · JSON", evidence: "查看證據", hide: "收起證據", why: "WHY（附來源）", whyNot: "WHY NOT／矛盾證據", sources: "證據來源", unknown: "查無公開資料", anonymized: "匿名資料",
+        export: "匯出工作台提案 · JSON", evidence: "展開完整來源、未知項目與市場清單", hide: "收起完整明細", why: "WHY（附來源）", whyNot: "WHY NOT／矛盾證據", sources: "證據來源", unknown: "查無公開資料", anonymized: "匿名資料",
         categoryLabel: "品類",
         navLabel: "作品集導覽", navBack: "← 回作品集", navPos: "開發前 · 還沒談條件之前，該先接觸誰？", navNext: "下一個：這筆訂單現在能不能接？",
       },
@@ -490,7 +513,7 @@
         sub: "A longer list isn't a better one: every buyer worth approaching needs a reason.",
         scenarioLabel: "Demo scenario",
         scenario: "A demo exporter wants to open Europe, North America, and the Middle East. It has no list and does not know whom to approach first. Below is a first set of demo candidates that shows what that work produces (company names are invented; the evidence is a representative reconstruction): who to reach first, who to verify first, and who to set aside, each with a reason.",
-        capabilityNote: "This kind of work can combine public-web company research, information enrichment, and automated classification. This example shows public-web evidence reviewed by people; no specific paid database is claimed.",
+        capabilityNote: "This kind of work can combine public-web company research, information enrichment, and automated classification. This example shows curated public-web evidence reviewed by people (this demo page itself does not search the web); no specific paid database is claimed.",
         flow1: "44 candidates", flow2: "evidence qualification", flow3: "top candidates", flow4: "contradiction checking", flow5: "domain learning", flow6: "refined shortlist",
         disclosureTitle: "Disclosure",
         disclosureBody: "No unsupported claim is presented as confirmed. Representative, anonymized records and a public-web evidence workflow are shown; simulated / domain-learning elements are included. A country is a representative label and does not identify a real company. R9–R12 are illustrative screened-out archetypes that show what screening rejects; they are not companies drawn from the 44 candidates. The market layer is domain learning and must be verified item by item before use. The hit rate on real lists has not yet been measured, no outreach was performed, and no commercial adoption is claimed.",
@@ -524,6 +547,19 @@
           HOLD: "Next: do not invest now: {reasons}.",
           EXCLUDE: "Do not pursue and do not export: {reasons}.",
         },
+        engageMoves: {
+          R1: "Next: clarify which rigid-core lines are outsourced to Asia vs. made in-house, and align UK compliance docs first.",
+          R2: "Next: multi-category distributors respond to range gaps and backup supply—lead with assortment fit and US checks.",
+          R3: "Next: direct-import retailers screen on capacity, audit readiness, and lead-time proof—bring compliance docs upfront.",
+          R4: "Next: leverage their China sourcing office with a wallcovering + flooring assortment pitch while verifying UK market checks.",
+        },
+        frontWhy: "Key supporting clue", frontWatch: "Friction / contradiction",
+        ownTipsTitle: "No company list handy? 3 public places to gather 3–5 companies to test (page does not search)",
+        ownTips: [
+          "Recent category trade-show directories (look for Importer / Distributor profiles rather than pure factories)",
+          "Target-market brand catalogs (spot price-tier gaps where your line fits without replacing their core supplier)",
+          "Company About / Sourcing / Sustainability pages (check for overseas or Asia supply-chain disclosures)",
+        ],
         noExport: "No export: this account was excluded by a gate and should not be handed to the Commercial Decision Desk.",
         cols: { account: "Account", country: "Country", tier: "Tier", why: "Main reason", barrier: "Entry barrier", currency: "Currency" },
         marketTitle: "Market layer · domain learning (verify each item before use)", country: "Country", currency: "Currency",
@@ -535,7 +571,7 @@
         nextPathLink: "Next: overseas market and commercial judgment ↗", nextLink: "Discuss a real question with Paul ↗",
         footStrong: "Finding a company is not the same as finding a buyer worth prioritizing.", footBody: "Claims carry sources; unknowns stay labeled. Public-web research → evidence qualification → contradiction checking → human commercial judgment.",
         buyer: "Buyer Fit", category: "Category Fit", import: "Import Openness", asia: "Asia Sourcing", barrier: "Entry Barrier",
-        export: "Export decision-desk proposal · JSON", evidence: "View Evidence", hide: "Hide Evidence", why: "WHY (with sources)", whyNot: "WHY NOT / contradictory evidence", sources: "Evidence sources", unknown: "Not public", anonymized: "ANONYMIZED",
+        export: "Export decision-desk proposal · JSON", evidence: "View full sources, Not public & market checks", hide: "Hide full details", why: "WHY (with sources)", whyNot: "WHY NOT / contradictory evidence", sources: "Evidence sources", unknown: "Not public", anonymized: "ANONYMIZED",
         categoryLabel: "Category",
         navLabel: "Portfolio navigation", navBack: "← Back to portfolio", navPos: "Before pursuing · Before any terms are discussed, who should we reach first?", navNext: "Next: can you take this order now?",
       },
@@ -696,7 +732,11 @@
       el.className = `card tier-${q.tier}`;
       el.id = `card-${r.id}`;
       const reasons = reasonList(q.reasons);
-      const move = q.tier === "ENGAGE_FIRST" ? t("move").ENGAGE_FIRST : fill(t("move")[q.tier], { reasons });
+      const move = q.tier === "ENGAGE_FIRST"
+        ? (t("engageMoves")[r.id] || t("move").ENGAGE_FIRST)
+        : fill(t("move")[q.tier], { reasons });
+      const frontWhy = (localized.why || r.why)[0] || "—";
+      const frontWatch = (localized.whyNot || r.whyNot)[0] || "—";
       const exportBlock = q.tier === "EXCLUDE"
         ? `<p class="no-export">${t("noExport")}</p>`
         : `<button class="handoff-action" type="button" data-record-id="${r.id}">${t("export")}</button>`;
@@ -713,18 +753,16 @@
             <span class="tag ${signalClass(r.categoryFit)}">${t("category")} ${esc(r.categoryFit)}</span>
             <span class="tag ${signalClass(r.importOpenness)}">${t("import")} ${esc(r.importOpenness)}</span>
             <span class="tag ${signalClass(r.originSourcing)}">${t("asia")} ${esc(r.originSourcing)}</span>
+            <span class="tag barrier">${t("barrier")} ${esc(r.entryBarrier)}</span>
           </div>
         </div>
-        <p class="first-move">${esc(move)}</p>
-        <div class="fits">
-          <div class="row"><span>${t("buyer")}</span><b>${valSpan(r.buyerFit)}</b></div>
-          <div class="row"><span>${t("category")}</span><b>${valSpan(r.categoryFit)}</b></div>
-          <div class="row"><span>${t("import")}</span><b>${valSpan(r.importOpenness)}</b></div>
-          <div class="row"><span>${t("asia")}</span><b>${valSpan(r.originSourcing)}</b></div>
-          <div class="row"><span>${t("barrier")}</span><b class="val-plain">${esc(r.entryBarrier)}</b></div>
+        <div class="evidence-front">
+          <div><strong>${t("frontWhy")}</strong><p>${esc(frontWhy)}</p></div>
+          <div><strong>${t("frontWatch")}</strong><p>${esc(frontWatch)}</p></div>
         </div>
+        <p class="first-move">${esc(move)}</p>
         ${exportBlock}
-        <button class="evidence-toggle" type="button">${t("evidence")}</button>
+        <button class="evidence-toggle" type="button" aria-expanded="false">${t("evidence")}</button>
         <div class="evidence">
           <h4>${t("why")}</h4>
           <ul>${(localized.why || r.why).map((w) => `<li>${esc(w)}</li>`).join("")}</ul>
@@ -747,7 +785,12 @@
         anchor.click();
         URL.revokeObjectURL(url);
       });
-      el.querySelector(".evidence-toggle").addEventListener("click", () => el.classList.toggle("open"));
+      const evBtn = el.querySelector(".evidence-toggle");
+      evBtn.addEventListener("click", () => {
+        const isOpen = el.classList.toggle("open");
+        evBtn.setAttribute("aria-expanded", String(isOpen));
+        evBtn.textContent = isOpen ? t("hide") : t("evidence");
+      });
       return el;
     }
 
@@ -830,6 +873,7 @@
         "own-plan-title": c.planTitle, "own-before-title": c.beforeTitle, "own-before-note": c.beforeNote, "own-next-title": c.nextTitle, "own-next-body": c.nextBody, "own-next-link": c.nextLink, "own-scope": c.scope };
       for (const [id, value] of Object.entries(text)) document.getElementById(id).textContent = value;
       document.getElementById("own-before").innerHTML = c.before.map((line) => `<li>${esc(line)}</li>`).join("");
+      document.getElementById("own-source-tips").innerHTML = `<strong>${esc(t("ownTipsTitle"))}</strong><ul>${t("ownTips").map((line) => `<li>${esc(line)}</li>`).join("")}</ul>`;
       document.getElementById("own-next-link").href = "https://apchen1978.github.io/commercial-decision-desk/" + (lang === "en" ? "?lang=en" : "") + "#mode-blank";
       document.getElementById("own-categories").innerHTML = ["flooring", "wallcoverings", "windowTreatments", "other"].map((key) =>
         `<label class="own-check"><input type="checkbox" data-category="${key}"${ownState.categories.has(key) ? " checked" : ""}> ${esc(c.categories[key])}</label>`).join("");

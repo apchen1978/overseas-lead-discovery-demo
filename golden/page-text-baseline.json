@@ -1,32 +1,32 @@
 {
   "sample": {
     "zh": {
-      "len": 5445,
-      "hash": "6845ad0fd20b05ef"
+      "len": 6361,
+      "hash": "2e662d3593c58483"
     },
     "en": {
-      "len": 12398,
-      "hash": "13fbc287490a9154"
+      "len": 15787,
+      "hash": "681e52e3f249e017"
     }
   },
   "own": {
     "zh": {
-      "len": 3883,
-      "hash": "239e1a779e9676c0"
+      "len": 4030,
+      "hash": "0784fb78e2df134b"
     },
     "en": {
-      "len": 10715,
-      "hash": "a6628e358c467e81"
+      "len": 11027,
+      "hash": "4249ad687980fe72"
     }
   },
   "gap": {
     "zh": {
-      "len": 1895,
-      "hash": "e79e2e5374c793f5"
+      "len": 1833,
+      "hash": "af9f1b9f63e89a05"
     },
     "en": {
-      "len": 5665,
-      "hash": "ebbe6e3b7a624c16"
+      "len": 5487,
+      "hash": "ff811ca178ca5484"
     }
   }
 }
