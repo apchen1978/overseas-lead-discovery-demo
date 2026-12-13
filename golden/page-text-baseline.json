@@ -1,12 +1,12 @@
 {
   "sample": {
     "zh": {
-      "len": 6361,
-      "hash": "2e662d3593c58483"
+      "len": 6213,
+      "hash": "c9026d15f89fc616"
     },
     "en": {
-      "len": 15787,
-      "hash": "681e52e3f249e017"
+      "len": 15266,
+      "hash": "ef5a4c4db4d7cdf8"
     }
   },
   "own": {

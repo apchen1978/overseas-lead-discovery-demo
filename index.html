@@ -42,18 +42,22 @@
     .flow .arrow { background: none; border: none; color: var(--muted); padding: 5px 2px; }
     .disclosure {
       border: 1px solid var(--line); border-left: 4px solid var(--amber);
-      background: #fff; border-radius: 10px; padding: 12px 16px; margin-bottom: 22px;
+      background: #fff; border-radius: 10px; padding: 10px 14px; margin: 14px 0 18px;
       font-size: 13px; color: var(--muted);
     }
-    .disclosure strong { color: var(--ink); display: block; margin-bottom: 4px; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 26px; }
+    .disclosure summary { cursor: pointer; font-weight: 700; color: var(--ink); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .disclosure summary::-webkit-details-marker { display: none; }
+    .disclosure summary::after { content: "＋"; color: var(--amber); font-weight: 800; }
+    .disclosure[open] summary::after { content: "－"; }
+    .disclosure .disclosure-copy { display: block; margin-top: 8px; line-height: 1.55; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
     .stat {
       background: #fff; border: 1px solid var(--line); border-radius: 12px;
-      padding: 14px 12px; text-align: center;
+      padding: 12px 12px; text-align: center;
     }
     .stat .n { font-size: 26px; font-weight: 800; color: var(--forest); }
     .stat .l { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .funnel-note { margin: -12px auto 24px; max-width: 760px; text-align: center; color: var(--muted); font-size: 13px; }
+    .funnel-note { margin: 0 auto 14px; max-width: 780px; text-align: center; color: var(--muted); font-size: 12.5px; }
 
     /* insight + tiers + filters */
     .insight { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--forest); border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
@@ -339,11 +343,6 @@
     </section>
 
     <div id="view-sample">
-    <div class="disclosure">
-      <strong data-copy="disclosureTitle">資料揭露</strong>
-      <span data-copy="disclosureBody"></span>
-    </div>
-
     <div class="stats">
       <div class="stat"><div class="n">44</div><div class="l" data-copy="stat1">家候選公司</div></div>
       <div class="stat"><div class="n">20</div><div class="l" data-copy="stat2">家證據式短名單</div></div>
@@ -351,16 +350,21 @@
     </div>
     <p class="funnel-note" data-copy="funnel"></p>
 
+    <section class="insight" aria-labelledby="insight-title">
+      <h2 id="insight-title" data-copy="insightTitle">篩選之後看到什麼</h2>
+      <ul id="insight-list"></ul>
+    </section>
+
+    <details class="disclosure">
+      <summary data-copy="disclosureTitle">資料來源與證據邊界揭露（44 → 20 → 12 抽樣原則 · 點擊展開）</summary>
+      <span class="disclosure-copy" data-copy="disclosureBody"></span>
+    </details>
+
     <section class="mapview" aria-labelledby="map-title">
       <h2 id="map-title" data-copy="mapTitle">示範涵蓋的市場版圖</h2>
       <p class="map-note" data-copy="mapNote"></p>
       <div id="map-rows" role="group"></div>
       <p class="map-legend" id="map-legend"></p>
-    </section>
-
-    <section class="insight" aria-labelledby="insight-title">
-      <h2 id="insight-title" data-copy="insightTitle">篩選之後看到什麼</h2>
-      <ul id="insight-list"></ul>
     </section>
 
     <div class="tier-strip" id="tier-strip" role="group" aria-label="分層"></div>
@@ -448,7 +452,7 @@
         scenario: "一家示範用的出口商，想打開歐洲、北美與中東市場。它沒有現成名單，也不知道先找誰。下面是第一批示範候選，呈現這個做法會產出什麼（公司名稱為虛構，內容為代表性重建）：哪些值得先接觸、哪些要先查證、哪些先放下，每一家都附理由。",
         capabilityNote: "這類工作可結合公開網頁研究、公司資料補充與自動分類。本例展示的是預先整理的公開網頁證據（頁面本身不會上網搜尋），由人檢查判讀與未知之處；未指明使用特定付費資料庫。",
         flow1: "44 家候選", flow2: "依證據篩選", flow3: "優先候選", flow4: "核對矛盾證據", flow5: "補充產業脈絡", flow6: "收斂候選名單",
-        disclosureTitle: "資料揭露",
+        disclosureTitle: "資料來源與證據邊界揭露（44 → 20 → 12 抽樣原則 · 點擊展開）",
         disclosureBody: "沒有證據支持的資訊，不會當成事實呈現。頁面使用匿名化的代表性資料，並展示如何查核公開網頁證據；其中也包含模擬與領域學習資料。國家只是代表性標示，不對應任何真實公司。R9–R12 是示範用的「被篩除典型」，用來展示篩選會排除什麼，不是從 44 家候選中抽出的公司。市場層屬領域學習，使用前須逐項查證。真實名單命中率尚未實測；未聯絡這些公司，也不宣稱已被商業採用。",
         stat1: "家候選公司", stat2: "家列入證據合格名單", stat3: "筆匿名示例",
         funnel: "44 家候選公司經證據篩選後，20 家列入證據合格短名單。頁面另展示 12 筆匿名示例（8 筆短名單代表案例＋4 筆示範用的被篩除典型），不代表 12 家已確認的優先開發對象。",
@@ -515,7 +519,7 @@
         scenario: "A demo exporter wants to open Europe, North America, and the Middle East. It has no list and does not know whom to approach first. Below is a first set of demo candidates that shows what that work produces (company names are invented; the evidence is a representative reconstruction): who to reach first, who to verify first, and who to set aside, each with a reason.",
         capabilityNote: "This kind of work can combine public-web company research, information enrichment, and automated classification. This example shows curated public-web evidence reviewed by people (this demo page itself does not search the web); no specific paid database is claimed.",
         flow1: "44 candidates", flow2: "evidence qualification", flow3: "top candidates", flow4: "contradiction checking", flow5: "domain learning", flow6: "refined shortlist",
-        disclosureTitle: "Disclosure",
+        disclosureTitle: "Disclosure & Evidence Boundary (44 → 20 → 12 sampling & scope · click to expand)",
         disclosureBody: "No unsupported claim is presented as confirmed. Representative, anonymized records and a public-web evidence workflow are shown; simulated / domain-learning elements are included. A country is a representative label and does not identify a real company. R9–R12 are illustrative screened-out archetypes that show what screening rejects; they are not companies drawn from the 44 candidates. The market layer is domain learning and must be verified item by item before use. The hit rate on real lists has not yet been measured, no outreach was performed, and no commercial adoption is claimed.",
         stat1: "companies discovered", stat2: "evidence-qualified shortlist", stat3: "anonymized examples shown",
         funnel: "44 candidates were screened; 20 entered the evidence-qualified shortlist. Twelve anonymized examples are shown below (8 shortlisted archetypes plus 4 illustrative screened-out archetypes) and are not twelve proven commercial priorities.",
