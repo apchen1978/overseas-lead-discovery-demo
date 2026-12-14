@@ -1663,7 +1663,7 @@
           "windowTreatments": []
         },
         "payment": {
-          "zh": "不適用：合規閘門已排除。",
+          "zh": "不適用：合規關卡已排除。",
           "en": "Not applicable: excluded by the compliance gate."
         },
         "remedyWatch": {

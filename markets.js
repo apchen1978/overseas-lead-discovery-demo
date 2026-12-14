@@ -321,7 +321,7 @@ export const MARKETS = {
     region: "restricted",
     currency: null,
     checks: { flooring: [], wallcoverings: [], windowTreatments: [] },
-    payment: { zh: "不適用：合規閘門已排除。", en: "Not applicable: excluded by the compliance gate." },
+    payment: { zh: "不適用：合規關卡已排除。", en: "Not applicable: excluded by the compliance gate." },
     remedyWatch: { zh: "不適用。", en: "Not applicable." },
   },
 };
