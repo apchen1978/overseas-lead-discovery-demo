@@ -31,6 +31,16 @@
     .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); }
     h1 { font-size: 30px; margin: 10px 0 6px; letter-spacing: -0.01em; }
     .sub { color: var(--muted); font-size: 15px; max-width: 640px; margin: 0 auto; }
+    .answer-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 640px; margin: 16px auto 4px; }
+    .answer-strip .ans { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--ans, #8d8079); border-radius: 10px; padding: 8px 6px 9px; text-align: center; }
+    .answer-strip .ans b { display: block; font-size: 26px; line-height: 1.1; letter-spacing: -0.02em; color: var(--ans, var(--ink)); }
+    .answer-strip .ans span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .answer-strip .ans.ENGAGE_FIRST { --ans: #2f6b4f; } .answer-strip .ans.VERIFY_FIRST { --ans: #b48a1d; } .answer-strip .ans.HOLD { --ans: #c0614c; } .answer-strip .ans.EXCLUDE { --ans: #8d8079; }
+    .method-note { max-width: 640px; margin: 8px auto 0; font-size: 12.5px; color: var(--muted); text-align: left; }
+    .method-note summary { cursor: pointer; text-align: center; list-style: none; font-weight: 600; }
+    .method-note summary::before { content: "ⓘ "; color: var(--amber); }
+    .method-note p { margin: 6px 0 0; }
+    @media (max-width: 420px) { .answer-strip .ans b { font-size: 22px; } .answer-strip .ans span { font-size: 11px; } }
     .flow {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
       margin: 26px auto 26px; max-width: 760px;
@@ -326,10 +336,12 @@
       <p class="kicker" data-copy="kicker">海外客戶開發</p>
       <h1 data-copy="title">還沒談條件之前，該先接觸誰？</h1>
       <p class="sub" data-copy="sub">名單不是越長越好：每個值得談的買家，都要說得出理由。</p>
-      <p class="capability-note" data-copy="capabilityNote">這類工作可結合公開網頁研究、公司資料補充與自動分類。本例展示的是公開網頁證據，由人檢查判讀與未知之處；未指明使用特定付費資料庫。</p>
+      <div class="answer-strip" id="answer-strip" role="list"></div>
+      <details class="method-note"><summary data-copy="methodTitle">這份示範怎麼做出來</summary>
+      <p class="capability-note" data-copy="capabilityNote">這類工作可結合公開網頁研究、公司資料補充與自動分類。本例展示的是公開網頁證據，由人檢查判讀與未知之處；未指明使用特定付費資料庫。</p></details>
       <div class="scenario" id="scenario">
         <span class="scenario-label" data-copy="scenarioLabel">示範情境</span>
-        <p data-copy="scenario">一家示範用的出口商，想打開歐洲、北美與中東市場。它沒有現成名單，也不知道先找誰。下面是第一批示範候選，呈現這個做法會產出什麼（公司名稱為虛構，內容為代表性重建）：哪些值得先接觸、哪些要先查證、哪些先放下，每一家都附理由。</p>
+        <p data-copy="scenario">一家示範用的出口商，想打開歐洲、北美與中東市場。它沒有現成名單，也不知道先找誰。下面是第一批示範候選：哪些值得先接觸、哪些要先查證、哪些先放下，每一家都附理由。本頁不會上網搜尋，證據是預先整理的公開網頁資料，由人判讀。</p>
       </div>
     </header>
 
@@ -449,8 +461,10 @@
         kicker: "海外客戶開發", title: "還沒談條件之前，該先接觸誰？",
         sub: "名單不是越長越好：每個值得談的買家，都要說得出理由。",
         scenarioLabel: "示範情境",
-        scenario: "一家示範用的出口商，想打開歐洲、北美與中東市場。它沒有現成名單，也不知道先找誰。下面是第一批示範候選，呈現這個做法會產出什麼（公司名稱為虛構，內容為代表性重建）：哪些值得先接觸、哪些要先查證、哪些先放下，每一家都附理由。",
-        capabilityNote: "這類工作可結合公開網頁研究、公司資料補充與自動分類。本例展示的是預先整理的公開網頁證據（頁面本身不會上網搜尋），由人檢查判讀與未知之處；未指明使用特定付費資料庫。",
+        scenario: "一家示範用的出口商，想打開歐洲、北美與中東市場。它沒有現成名單，也不知道先找誰。下面是第一批示範候選：哪些值得先接觸、哪些要先查證、哪些先放下，每一家都附理由。本頁不會上網搜尋，證據是預先整理的公開網頁資料，由人判讀。",
+        methodTitle: "這份示範怎麼做出來",
+        answerLabel: "12 個示範候選的結果",
+        capabilityNote: "公司名稱為示範用名稱，內容為代表性重建。這類工作可結合公開網頁研究、公司資料補充與自動分類；本例展示的是預先整理的公開網頁證據（頁面本身不會上網搜尋），由人檢查判讀與未知之處；未指明使用特定付費資料庫。",
         flow1: "44 家候選", flow2: "依證據篩選", flow3: "優先候選", flow4: "核對矛盾證據", flow5: "補充產業脈絡", flow6: "收斂候選名單",
         disclosureTitle: "資料來源與證據邊界揭露（44 → 20 → 12 抽樣原則 · 點擊展開）",
         disclosureBody: "沒有證據支持的資訊，不會當成事實呈現。頁面使用匿名化的代表性資料，並展示如何查核公開網頁證據；其中也包含模擬與領域學習資料。國家只是代表性標示，不對應任何真實公司。R9–R12 是示範用的「被篩除典型」，用來展示篩選會排除什麼，不是從 44 家候選中抽出的公司。市場層屬領域學習，使用前須逐項查證。真實名單命中率尚未實測；未聯絡這些公司，也不宣稱已被商業採用。",
@@ -516,8 +530,10 @@
         kicker: "Overseas Lead Discovery", title: "Before any terms are discussed, who should we reach first?",
         sub: "A longer list isn't a better one: every buyer worth approaching needs a reason.",
         scenarioLabel: "Demo scenario",
-        scenario: "A demo exporter wants to open Europe, North America, and the Middle East. It has no list and does not know whom to approach first. Below is a first set of demo candidates that shows what that work produces (company names are invented; the evidence is a representative reconstruction): who to reach first, who to verify first, and who to set aside, each with a reason.",
-        capabilityNote: "This kind of work can combine public-web company research, information enrichment, and automated classification. This example shows curated public-web evidence reviewed by people (this demo page itself does not search the web); no specific paid database is claimed.",
+        scenario: "A demo exporter wants to open Europe, North America, and the Middle East. It has no list and does not know whom to approach first. Below is a first set of demo candidates: who to reach first, who to verify first, and who to set aside, each with a reason. This page does not search the web; the evidence is curated public-web material, read by a person.",
+        methodTitle: "How this demo was made",
+        answerLabel: "Result for the 12 demo candidates",
+        capabilityNote: "Company names are demo names and the content is a representative reconstruction. This kind of work can combine public-web company research, information enrichment, and automated classification. This example shows curated public-web evidence reviewed by people (this demo page itself does not search the web); no specific paid database is claimed.",
         flow1: "44 candidates", flow2: "evidence qualification", flow3: "top candidates", flow4: "contradiction checking", flow5: "domain learning", flow6: "refined shortlist",
         disclosureTitle: "Disclosure & Evidence Boundary (44 → 20 → 12 sampling & scope · click to expand)",
         disclosureBody: "No unsupported claim is presented as confirmed. Representative, anonymized records and a public-web evidence workflow are shown; simulated / domain-learning elements are included. A country is a representative label and does not identify a real company. R9–R12 are illustrative screened-out archetypes that show what screening rejects; they are not companies drawn from the 44 candidates. The market layer is domain learning and must be verified item by item before use. The hit rate on real lists has not yet been measured, no outreach was performed, and no commercial adoption is claimed.",
@@ -632,6 +648,8 @@
       const regions = Object.entries(summary.byRegion).filter(([key]) => key !== "restricted")
         .map(([key, v]) => fill(t("regionItem"), { region: L(REGIONS[key]), total: v.total, engage: v.engage }));
       lines.push(fill(t("insightRegions"), { list: regions.join(lang === "zh" ? "；" : "; ") }));
+      document.getElementById("answer-strip").innerHTML = ["ENGAGE_FIRST", "VERIFY_FIRST", "HOLD", "EXCLUDE"].map((k) => `<div class="ans ${k}" role="listitem"><b>${c[k] || 0}</b><span>${esc(t("tierLabel")[k])}</span></div>`).join("");
+      document.getElementById("answer-strip").setAttribute("aria-label", t("answerLabel"));
       document.getElementById("insight-list").innerHTML = lines.map((l) => `<li>${esc(l)}</li>`).join("");
     }
 
