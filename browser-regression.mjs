@@ -39,7 +39,9 @@ try {
       const tag = `${lang}@${width}`;
       await page.viewport(width);
       page.resetProblems();
-      await page.goto(`${server.url}/index.html?lang=${lang}`);
+      // A fragment-only navigation would keep the previous viewport’s filters and mode.
+      await page.goto("about:blank");
+      await page.goto(`${server.url}/index.html?lang=${lang}#mode-sample`);
 
       // sample list
       const text = await page.eval("document.body.innerText");
@@ -47,6 +49,24 @@ try {
       check(lang === "zh" ? text.includes("不會上網搜尋") : text.includes("does not search the web"), `${tag}: sample intro says the page does not search the web`);
       check(await page.eval(NO_HORIZONTAL_SCROLL), `${tag}: sample view has no sideways scrolling`);
       if (width === 1280) next.sample[lang] = await page.eval(TEXT_HASH);
+
+      // The portfolio promises a shortlist. The existing sample action must go straight to its evidence.
+      const entry = await page.eval(`(() => {
+        const button = document.getElementById("mode-sample");
+        const rect = button.getBoundingClientRect();
+        const visible = rect.top >= 0 && rect.bottom <= innerHeight;
+        const count = document.querySelectorAll("#groups .card.tier-ENGAGE_FIRST").length;
+        const title = button.querySelector(".mode-name").textContent;
+        const total = document.querySelectorAll("#groups article").length;
+        const named = title.includes(String(count)) && title.includes(String(total));
+        button.click();
+        const cards = [...document.querySelectorAll("#groups article")];
+        return { visible, named, focused: document.activeElement === document.querySelector("#groups h2"),
+          matches: cards.length === count && count > 0 && cards.every(card =>
+            card.classList.contains("tier-ENGAGE_FIRST") && card.querySelector(".evidence-toggle")) };
+      })()`);
+      check(entry.visible && entry.named, `${tag}: first screen names the priority group and its size`);
+      check(entry.focused && entry.matches, `${tag}: sample opens the priority buyers and focuses their evidence group`);
 
       // your list
       await page.eval(`document.getElementById('mode-own').click()`);

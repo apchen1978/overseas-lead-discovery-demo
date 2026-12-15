@@ -127,7 +127,7 @@
 
     /* cards */
     .group-title { display: flex; align-items: baseline; gap: 10px; margin: 26px 0 10px; }
-    .group-title h2 { margin: 0; font-size: 18px; }
+    .group-title h2 { scroll-margin-top: 76px; margin: 0; font-size: 18px; }
     .group-title span { font-size: 13px; color: var(--muted); }
     .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; scroll-margin-top: 76px; }
@@ -212,6 +212,8 @@
     .mode-card[aria-pressed="true"] { border-color: var(--forest); outline: 2px solid var(--forest); outline-offset: -2px; }
     .mode-card:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
     .mode-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: var(--amber); }
+    #mode-sample .mode-body, #mode-sample .mode-cta { font-size: 15px; line-height: 1.5; }
+    .group-title h2:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
     .mode-name { font-size: 17px; }
     .mode-body { font-size: 13px; color: var(--muted); }
     .mode-cta { font-size: 13px; font-weight: 700; color: var(--forest); margin-top: 4px; }
@@ -879,7 +881,7 @@
     function renderModeCards() {
       const c = oc();
       document.getElementById("mode-title").textContent = c.modeTitle;
-      for (const [id, tag, name, body, cta] of [["mode-sample", c.modeSampleTag, c.modeSampleTitle, c.modeSampleBody, c.modeSampleCta], ["mode-gap", GAP_COPY[lang].modeTag, GAP_COPY[lang].modeTitle, GAP_COPY[lang].modeBody, GAP_COPY[lang].modeCta], ["mode-own", c.modeOwnTag, c.modeOwnTitle, c.modeOwnBody, c.modeOwnCta]]) {
+      for (const [id, tag, name, body, cta] of [["mode-sample", c.modeSampleTag, fill(c.modeSampleTitle, { total: summary.total, count: summary.counts.ENGAGE_FIRST }), c.modeSampleBody, c.modeSampleCta], ["mode-gap", GAP_COPY[lang].modeTag, GAP_COPY[lang].modeTitle, GAP_COPY[lang].modeBody, GAP_COPY[lang].modeCta], ["mode-own", c.modeOwnTag, c.modeOwnTitle, c.modeOwnBody, c.modeOwnCta]]) {
         const card = document.getElementById(id);
         card.querySelector(".mode-tag").textContent = tag;
         card.querySelector(".mode-name").textContent = name;
@@ -1055,7 +1057,19 @@
     });
     document.getElementById("own-print").addEventListener("click", () => window.print());
     document.getElementById("own-download").addEventListener("click", downloadBrief);
-    for (const card of document.querySelectorAll(".mode-card")) card.addEventListener("click", () => setMode(card.dataset.mode, { scroll: true }));
+    for (const card of document.querySelectorAll(".mode-card")) card.addEventListener("click", () => {
+      if (card.dataset.mode !== "sample") return setMode(card.dataset.mode, { scroll: true });
+      // The sample action promises the full priority list, even after a region was selected.
+      setMode("sample");
+      state.tier = "ENGAGE_FIRST";
+      state.region = "ALL";
+      render();
+      const heading = document.querySelector("#groups h2");
+      if (!heading) return;
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: "start" });
+    });
 
     document.getElementById("lang-switch").addEventListener("click", () => { lang = lang === "zh" ? "en" : "zh"; render(); renderOwn(); });
     render();
