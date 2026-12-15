@@ -126,7 +126,7 @@
           {
             "note": "Describes itself as a global manufacturer, so some product may be produced in-house; still purchases Asian-made finished goods (contradictory evidence)",
             "notCanonicalContradiction": true,
-            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a CDD canonical contradiction. CDD must require human review before treating this as a contradiction."
+            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a canonical contradiction. A person must review this before treating it as a contradiction."
           }
         ],
         "humanReviewRequired": true,
@@ -142,7 +142,7 @@
             "humanDecision",
             "commercialOutcome"
           ],
-          "note": "Proposal only. CDD must validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
+          "note": "Proposal only. Validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
         }
       }
     },
@@ -277,7 +277,7 @@
           {
             "note": "Large mature buyer — likely has established supplier relationships (entry difficulty, not buyer fit)",
             "notCanonicalContradiction": true,
-            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a CDD canonical contradiction. CDD must require human review before treating this as a contradiction."
+            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a canonical contradiction. A person must review this before treating it as a contradiction."
           }
         ],
         "humanReviewRequired": true,
@@ -293,7 +293,7 @@
             "humanDecision",
             "commercialOutcome"
           ],
-          "note": "Proposal only. CDD must validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
+          "note": "Proposal only. Validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
         }
       }
     },
@@ -427,7 +427,7 @@
           {
             "note": "Extremely large mature buyer that already buys direct — expect existing supplier relationships",
             "notCanonicalContradiction": true,
-            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a CDD canonical contradiction. CDD must require human review before treating this as a contradiction."
+            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a canonical contradiction. A person must review this before treating it as a contradiction."
           }
         ],
         "humanReviewRequired": true,
@@ -443,7 +443,7 @@
             "humanDecision",
             "commercialOutcome"
           ],
-          "note": "Proposal only. CDD must validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
+          "note": "Proposal only. Validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
         }
       }
     },
@@ -579,7 +579,7 @@
           {
             "note": "Has some in-house manufacturing capabilities (partial vertical integration)",
             "notCanonicalContradiction": true,
-            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a CDD canonical contradiction. CDD must require human review before treating this as a contradiction."
+            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a canonical contradiction. A person must review this before treating it as a contradiction."
           }
         ],
         "humanReviewRequired": true,
@@ -595,7 +595,7 @@
             "humanDecision",
             "commercialOutcome"
           ],
-          "note": "Proposal only. CDD must validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
+          "note": "Proposal only. Validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
         }
       }
     },
@@ -711,7 +711,7 @@
           {
             "note": "No official website found — contact seeding requires directories (verification gap)",
             "notCanonicalContradiction": true,
-            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a CDD canonical contradiction. CDD must require human review before treating this as a contradiction."
+            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a canonical contradiction. A person must review this before treating it as a contradiction."
           }
         ],
         "humanReviewRequired": true,
@@ -727,7 +727,7 @@
             "humanDecision",
             "commercialOutcome"
           ],
-          "note": "Proposal only. CDD must validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
+          "note": "Proposal only. Validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
         }
       }
     },
@@ -865,7 +865,7 @@
           {
             "note": "Asia sourcing not confirmed — imports may be European (import openness ≠ Asia sourcing)",
             "notCanonicalContradiction": true,
-            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a CDD canonical contradiction. CDD must require human review before treating this as a contradiction."
+            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a canonical contradiction. A person must review this before treating it as a contradiction."
           }
         ],
         "humanReviewRequired": true,
@@ -881,7 +881,7 @@
             "humanDecision",
             "commercialOutcome"
           ],
-          "note": "Proposal only. CDD must validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
+          "note": "Proposal only. Validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
         }
       }
     },
@@ -1004,7 +1004,7 @@
           {
             "note": "Import openness and Asia sourcing both UNKNOWN — no evidence either way",
             "notCanonicalContradiction": true,
-            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a CDD canonical contradiction. CDD must require human review before treating this as a contradiction."
+            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a canonical contradiction. A person must review this before treating it as a contradiction."
           }
         ],
         "humanReviewRequired": true,
@@ -1020,7 +1020,7 @@
             "humanDecision",
             "commercialOutcome"
           ],
-          "note": "Proposal only. CDD must validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
+          "note": "Proposal only. Validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
         }
       }
     },
@@ -1135,7 +1135,7 @@
           {
             "note": "Category fit is WEAK — no core seed category (wallcoverings / window treatments / SPC-LVT); import activity cannot compensate (domain-learning rule)",
             "notCanonicalContradiction": true,
-            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a CDD canonical contradiction. CDD must require human review before treating this as a contradiction."
+            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a canonical contradiction. A person must review this before treating it as a contradiction."
           }
         ],
         "humanReviewRequired": true,
@@ -1151,7 +1151,7 @@
             "humanDecision",
             "commercialOutcome"
           ],
-          "note": "Proposal only. CDD must validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
+          "note": "Proposal only. Validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
         }
       }
     },
@@ -1295,7 +1295,7 @@
           {
             "note": "It buys raw materials and machinery, not finished flooring: for these customers it is a competitor, not a buyer (PRIMARY)",
             "notCanonicalContradiction": true,
-            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a CDD canonical contradiction. CDD must require human review before treating this as a contradiction."
+            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a canonical contradiction. A person must review this before treating it as a contradiction."
           }
         ],
         "humanReviewRequired": true,
@@ -1311,7 +1311,7 @@
             "humanDecision",
             "commercialOutcome"
           ],
-          "note": "Proposal only. CDD must validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
+          "note": "Proposal only. Validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
         }
       }
     },
@@ -1466,7 +1466,7 @@
           {
             "note": "Its published sourcing policy commits private-label ranges to European-made supply and states a preference against long-distance sourcing (PRIMARY): explicit evidence against Asia sourcing",
             "notCanonicalContradiction": true,
-            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a CDD canonical contradiction. CDD must require human review before treating this as a contradiction."
+            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a canonical contradiction. A person must review this before treating it as a contradiction."
           }
         ],
         "humanReviewRequired": true,
@@ -1482,7 +1482,7 @@
             "humanDecision",
             "commercialOutcome"
           ],
-          "note": "Proposal only. CDD must validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
+          "note": "Proposal only. Validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
         }
       }
     },
@@ -1620,7 +1620,7 @@
           {
             "note": "Wallcoverings are a side line beside paints and coatings, so the commercial weight of the seed category is unclear (partial category fit)",
             "notCanonicalContradiction": true,
-            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a CDD canonical contradiction. CDD must require human review before treating this as a contradiction."
+            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a canonical contradiction. A person must review this before treating it as a contradiction."
           }
         ],
         "humanReviewRequired": true,
@@ -1636,7 +1636,7 @@
             "humanDecision",
             "commercialOutcome"
           ],
-          "note": "Proposal only. CDD must validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
+          "note": "Proposal only. Validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
         }
       }
     },
@@ -1731,7 +1731,7 @@
           {
             "note": "Its registered address is in a jurisdiction under comprehensive sanctions: not a candidate whatever the fit (compliance gate)",
             "notCanonicalContradiction": true,
-            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a CDD canonical contradiction. CDD must require human review before treating this as a contradiction."
+            "reviewNote": "Candidate tension from source 'why not' evidence — NOT a canonical contradiction. A person must review this before treating it as a contradiction."
           }
         ],
         "humanReviewRequired": true,
@@ -1747,7 +1747,7 @@
             "humanDecision",
             "commercialOutcome"
           ],
-          "note": "Proposal only. CDD must validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
+          "note": "Proposal only. Validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
         }
       }
     }

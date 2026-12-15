@@ -106,15 +106,15 @@ export function buildIntakeProposal(record = {}, { now = () => new Date().toISOS
           note: String(note),
           notCanonicalContradiction: true,
           reviewNote:
-            "Candidate tension from source 'why not' evidence — NOT a CDD canonical " +
-            "contradiction. CDD must require human review before treating this as a contradiction.",
+            "Candidate tension from source 'why not' evidence — NOT a canonical " +
+            "contradiction. A person must review this before treating it as a contradiction.",
         }))
       : [],
     humanReviewRequired: true,
     boundary: {
       excludedFromCdd: [...EXCLUDED_FROM_CDD],
       note:
-        "Proposal only. CDD must validate, map and require human review before using " +
+        "Proposal only. Validate, map and require human review before using " +
         "any signal as evidence; nothing here is a recommendation, score or decision.",
     },
   };

@@ -142,7 +142,7 @@ for (const f of ["cdd-intake-proposal-r6-unknown-heavy.json", "cdd-intake-propos
   check("R1 has a potential tension", !!tension);
   check("R1 tension marked notCanonicalContradiction",
     tension && tension.notCanonicalContradiction === true);
-  check("R1 tension carries human review note", !!tension && !!/CDD must require human review/.test(tension.reviewNote || ""));
+  check("R1 tension carries human review note", !!tension && !!/A person must review this before treating it as a contradiction/.test(tension.reviewNote || ""));
   check("R1 rationale verbatim", f.opportunityProposal.rationale[0] ===
     "Group structure built around importing and co-producing rigid-core flooring with overseas manufacturing partners (PRIMARY)");
 }
