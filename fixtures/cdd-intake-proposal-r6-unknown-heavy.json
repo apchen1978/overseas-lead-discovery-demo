@@ -54,7 +54,7 @@
     {
       "note": "Asia sourcing not confirmed — imports may be European (import openness ≠ Asia sourcing)",
       "notCanonicalContradiction": true,
-      "reviewNote": "Candidate tension from source 'why not' evidence — NOT a CDD canonical contradiction. CDD must require human review before treating this as a contradiction."
+      "reviewNote": "Candidate tension from source 'why not' evidence — NOT a canonical contradiction. A person must review this before treating it as a contradiction."
     }
   ],
   "humanReviewRequired": true,
@@ -70,6 +70,6 @@
       "humanDecision",
       "commercialOutcome"
     ],
-    "note": "Proposal only. CDD must validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
+    "note": "Proposal only. Validate, map and require human review before using any signal as evidence; nothing here is a recommendation, score or decision."
   }
 }
