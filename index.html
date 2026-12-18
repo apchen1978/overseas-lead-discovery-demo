@@ -339,8 +339,11 @@
     }
 
     /* first-visit guide */
-    .guide-open { display: inline-flex; align-items: center; gap: 6px; margin: 12px auto 0; border: 1px solid var(--amber); border-radius: 999px; background: #fff8ec; color: var(--amber); padding: 7px 14px; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
-    .guide-open::before { content: "?"; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--amber); color: #fff; font-size: 12px; }
+    .header-help { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 16px; max-width: 640px; margin: 8px auto 0; }
+    .header-help .method-note { margin: 0; }
+    .header-help .method-note[open] { flex-basis: 100%; }
+    .guide-open { display: inline-flex; align-items: center; gap: 5px; margin: 0; border: 1px solid var(--amber); border-radius: 999px; background: #fff8ec; color: var(--amber); padding: 2px 10px 2px 4px; font: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.5; cursor: pointer; }
+    .guide-open::before { content: "?"; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--amber); color: #fff; font-size: 11px; }
     .guide-open:hover, .guide-open:focus-visible { background: #fdeccc; }
     .guide-open:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
     dialog.guide { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 18px 50px rgba(23,39,31,0.28); overflow: auto; }
@@ -382,10 +385,12 @@
       <p class="kicker" data-copy="kicker">海外客戶開發</p>
       <h1 data-copy="title">還沒談條件之前，該先接觸誰？</h1>
       <p class="sub" data-copy="sub">名單不是越長越好：每個值得談的買家，都要說得出理由。</p>
-      <button type="button" class="guide-open" id="guide-open" aria-haspopup="dialog" aria-controls="guide">第一次來？30 秒看懂這頁</button>
       <div class="answer-strip" id="answer-strip" role="list"></div>
+      <div class="header-help">
+      <button type="button" class="guide-open" id="guide-open" aria-haspopup="dialog" aria-controls="guide">第一次來？30 秒看懂這頁</button>
       <details class="method-note"><summary data-copy="methodTitle">這份示範怎麼做出來</summary>
       <p class="capability-note" data-copy="capabilityNote">這類工作可結合公開網頁研究、公司資料補充與自動分類。本例展示的是公開網頁證據，由人檢查判讀與未知之處；未指明使用特定付費資料庫。</p></details>
+      </div>
       <div class="scenario" id="scenario">
         <span class="scenario-label" data-copy="scenarioLabel">示範情境</span>
         <p data-copy="scenario">一家示範用的出口商，想打開歐洲、北美與中東市場。它沒有現成名單，也不知道先找誰。下面是第一批示範候選：哪些值得先接觸、哪些要先查證、哪些先放下，每一家都附理由。本頁不會上網搜尋，證據是預先整理的公開網頁資料，由人判讀。</p>
