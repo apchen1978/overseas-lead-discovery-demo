@@ -200,6 +200,24 @@
     .scenario-label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: var(--amber); }
     .scenario p { margin: 4px 0 0; font-size: 14px; color: var(--ink, inherit); }
     .foot strong { color: var(--ink); }
+    .chain { margin-top: 26px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--forest); border-radius: 12px; padding: 16px 18px; scroll-margin-top: 84px; }
+    .chain .chain-kicker { margin: 0; color: var(--forest); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+    .chain h2 { margin: 4px 0 6px; font-size: 18px; }
+    .chain .chain-label { display: inline-block; margin: 0 0 12px; padding: 2px 8px; border-radius: 999px; background: var(--paper); color: var(--muted); font-size: 12px; }
+    .chain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .chain-buyer h3, .chain-grid h4 { margin: 0 0 4px; font-size: 15px; }
+    .chain-buyer p, .chain-grid p, .chain-grid li { margin: 0 0 6px; font-size: 14px; }
+    .chain-buyer .chain-sub { color: var(--muted); font-size: 13px; }
+    .chain-grid ul { margin: 0; padding-left: 18px; }
+    .chain-steps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .chain-steps li { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--bone); font-size: 13px; }
+    .chain-steps li.here { border-color: var(--forest); background: #fff; }
+    .chain-steps .n { display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: var(--forest); color: #fff; text-align: center; font-size: 12px; line-height: 20px; margin-right: 6px; }
+    .chain-steps strong { font-size: 13px; }
+    .chain-steps p { margin: 6px 0 0; color: var(--ink); }
+    .chain-steps a { display: inline-block; margin-top: 8px; color: var(--forest); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .chain .chain-note { margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+    @media (max-width: 640px) { .chain-grid, .chain-steps { grid-template-columns: 1fr; } }
     .next-step { margin-top: 24px; border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: 10px; background: #fff; padding: 14px 16px; }
     .next-step h2 { margin: 0 0 5px; font-size: 15px; }
     .next-step p { margin: 0; color: var(--muted); font-size: 13px; }
@@ -396,6 +414,8 @@
       <span data-copy="flow5">領域學習</span><span class="arrow">→</span>
       <span data-copy="flow6">收斂短名單</span>
     </div>
+
+    <section class="chain" id="gulf-chain" aria-labelledby="gulf-chain-title"></section>
     </div>
 
     <div id="view-gap" class="own" hidden></div>
@@ -451,12 +471,14 @@
     import { buildIntakeProposal } from "./cdd-intake-proposal.js";
     import { MARKETS, REGIONS, marketFor } from "./markets.js";
     import { categoryKeysFor } from "./category-map.js";
-    import { TIERS, rankRecords, summarize } from "./qualification.js";
+    import { TIERS, qualify, rankRecords, summarize } from "./qualification.js";
     import { MAX_COMPANIES, OPTIONS, ANGLE_FIELDS, blankCompany, rankOwn, summarizeOwn, marketPlan, countryCodes } from "./own-list.js";
     import { OWN_COPY, SAMPLE_COMPANIES } from "./own-list-copy.js";
     import { GAP_COPY } from "./gap-walk-copy.js";
     import { BRIEF_COPY } from "./own-brief-copy.js";
     import { buildBrief, briefToMarkdown } from "./own-brief.js";
+    import { GULF_LINK_CASE } from "./gulf-link-case.js";
+    import { GULF_LINK_COPY } from "./gulf-link-copy.js";
 
     const locale = {
       zh: {
@@ -835,6 +857,30 @@
       }
     }
 
+    // The Gulf linking case: same fabricated buyer as the decision desk sample and the
+    // profit navigator. Tiered by the live rules, never added to the 12 examples.
+    function renderGulfChain() {
+      const g = GULF_LINK_COPY[lang];
+      const lq = lang === "en" ? "?lang=en" : "";
+      const tier = t("tierLabel")[qualify(GULF_LINK_CASE).tier];
+      const links = {
+        desk: { href: `https://apchen1978.github.io/commercial-decision-desk/${lq}#mode-sample`, text: g.deskLink },
+        profit: { href: `https://apchen1978.github.io/trade-profit-navigator-demo/?case=${GULF_LINK_CASE.linkedProfitCase}${lang === "en" ? "&lang=en" : ""}`, text: g.profitLink },
+      };
+      document.getElementById("gulf-chain").innerHTML = `
+        <p class="chain-kicker">${esc(g.kicker)}</p>
+        <h2 id="gulf-chain-title">${esc(g.title)}</h2>
+        <span class="chain-label">${esc(g.label)}</span>
+        <div class="chain-buyer"><h3>${esc(g.buyer)} <span class="tag tier-${qualify(GULF_LINK_CASE).tier}">${esc(tier)}</span></h3><p class="chain-sub">${esc(g.buyerSub)}</p><p>${esc(g.deal)}</p></div>
+        <div class="chain-grid">
+          <div><h4>${esc(g.readTitle)}</h4><p>${esc(fill(g.read, { tier }))}</p></div>
+          <div><h4>${esc(g.openTitle)}</h4><ul>${GULF_LINK_CASE.openQuestionKeys.map((k) => `<li>${esc(g.open[k])}</li>`).join("")}</ul></div>
+        </div>
+        <h4 style="margin:14px 0 0;font-size:15px">${esc(g.stepsTitle)}</h4>
+        <ol class="chain-steps">${g.steps.map((s) => `<li class="${s.link ? "" : "here"}"><span class="n">${s.n}</span><strong>${esc(s.where)}</strong><p>${esc(s.what)}</p>${s.link ? `<a href="${links[s.link].href}">${esc(links[s.link].text)}</a>` : ""}</li>`).join("")}</ol>
+        <p class="chain-note">${esc(g.note)}</p>`;
+    }
+
     function renderNav() {
       const next = "https://apchen1978.github.io/commercial-decision-desk/" + (lang === "en" ? "?lang=en" : "") + "#mode-sample";
       const nav = document.getElementById("portfolio-nav");
@@ -859,6 +905,7 @@
       renderFilters();
       renderMatrix();
       renderGroups();
+      renderGulfChain();
     }
 
     // ---- bring your own product and market (own-list.js): in memory only, nothing is stored or sent.
@@ -1074,7 +1121,9 @@
     document.getElementById("lang-switch").addEventListener("click", () => { lang = lang === "zh" ? "en" : "zh"; render(); renderOwn(); });
     render();
     renderOwn();
+    const wantsGulf = location.hash === "#gulf-chain";
     setMode(location.hash === "#mode-own" ? "own" : location.hash === "#mode-gap" ? "gap" : "sample");
+    if (wantsGulf) document.getElementById("gulf-chain").scrollIntoView({ block: "start" });
   </script>
 </body>
 </html>
