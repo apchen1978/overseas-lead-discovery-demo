@@ -338,6 +338,32 @@
       .matrix td.acct::before { content: none; }
     }
 
+    /* first-visit guide */
+    .guide-open { display: inline-flex; align-items: center; gap: 6px; margin: 12px auto 0; border: 1px solid var(--amber); border-radius: 999px; background: #fff8ec; color: var(--amber); padding: 7px 14px; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .guide-open::before { content: "?"; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--amber); color: #fff; font-size: 12px; }
+    .guide-open:hover, .guide-open:focus-visible { background: #fdeccc; }
+    .guide-open:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+    dialog.guide { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 18px 50px rgba(23,39,31,0.28); overflow: auto; }
+    dialog.guide::backdrop { background: rgba(23,39,31,0.55); }
+    .guide-body { padding: 22px 22px 18px; position: relative; }
+    .guide-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+    .guide-x:hover, .guide-x:focus-visible { background: var(--paper); color: var(--ink); }
+    .guide .kicker { text-align: left; }
+    .guide h2 { margin: 4px 0 10px; font-size: 21px; padding-right: 30px; }
+    .guide-answer { margin: 0 0 14px; font-size: 15px; background: var(--bone); border-left: 3px solid var(--forest); border-radius: 6px; padding: 10px 12px; }
+    .guide h3 { margin: 14px 0 6px; font-size: 14px; color: var(--forest); }
+    .guide-steps { margin: 0; padding-left: 20px; font-size: 14px; }
+    .guide-steps li { margin: 5px 0; }
+    .guide-tiers { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 13.5px; }
+    .guide-tiers li { display: grid; grid-template-columns: 6.6em 1fr; gap: 8px; align-items: baseline; }
+    .guide-tiers b { display: inline-block; text-align: center; border-radius: 999px; padding: 1px 8px; font-size: 12.5px; color: #fff; background: var(--g, #8d8079); }
+    .guide-tiers .ENGAGE_FIRST b { --g: #2f6b4f; } .guide-tiers .VERIFY_FIRST b { --g: #b48a1d; } .guide-tiers .HOLD b { --g: #c0614c; } .guide-tiers .EXCLUDE b { --g: #8d8079; }
+    .guide-badges { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+    .guide-demo { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+    .guide-go { display: block; width: 100%; margin-top: 14px; border: 0; border-radius: 10px; background: var(--forest); color: #fff; padding: 11px 14px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .guide-go:hover, .guide-go:focus-visible { background: #173b2c; }
+    @media (max-width: 420px) { .guide-body { padding: 18px 16px 14px; } .guide h2 { font-size: 19px; } .guide-tiers li { grid-template-columns: 1fr; gap: 2px; } .guide-tiers b { justify-self: start; } }
+
     /* portfolio navigation bar */
     .portfolio-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px; padding: 10px 18px; background: #f4f5f0; border-bottom: 1px solid #d9ded4; font-size: 13px; line-height: 1.45; font-family: inherit; }
     .portfolio-nav a { color: #1f4d3a; font-weight: 700; text-decoration: none; }
@@ -356,6 +382,7 @@
       <p class="kicker" data-copy="kicker">海外客戶開發</p>
       <h1 data-copy="title">還沒談條件之前，該先接觸誰？</h1>
       <p class="sub" data-copy="sub">名單不是越長越好：每個值得談的買家，都要說得出理由。</p>
+      <button type="button" class="guide-open" id="guide-open" aria-haspopup="dialog" aria-controls="guide">第一次來？30 秒看懂這頁</button>
       <div class="answer-strip" id="answer-strip" role="list"></div>
       <details class="method-note"><summary data-copy="methodTitle">這份示範怎麼做出來</summary>
       <p class="capability-note" data-copy="capabilityNote">這類工作可結合公開網頁研究、公司資料補充與自動分類。本例展示的是公開網頁證據，由人檢查判讀與未知之處；未指明使用特定付費資料庫。</p></details>
@@ -466,6 +493,22 @@
     <p class="foot"><strong data-copy="footStrong">名單 ≠ 合格商機名單。</strong> <span data-copy="footBody"></span></p>
   </div>
 
+  <dialog class="guide" id="guide" aria-labelledby="guide-title">
+    <div class="guide-body">
+      <button type="button" class="guide-x" id="guide-x" aria-label="關閉導覽">×</button>
+      <p class="kicker" id="guide-kicker"></p>
+      <h2 id="guide-title"></h2>
+      <p class="guide-answer" id="guide-answer"></p>
+      <h3 id="guide-steps-title"></h3>
+      <ol class="guide-steps" id="guide-steps"></ol>
+      <h3 id="guide-labels-title"></h3>
+      <ul class="guide-tiers" id="guide-tiers"></ul>
+      <p class="guide-badges" id="guide-badges"></p>
+      <p class="guide-demo" id="guide-demo"></p>
+      <button type="button" class="guide-go" id="guide-go"></button>
+    </div>
+  </dialog>
+
   <script type="module">
     import { records } from "./records.js";
     import { buildIntakeProposal } from "./cdd-intake-proposal.js";
@@ -479,6 +522,7 @@
     import { buildBrief, briefToMarkdown } from "./own-brief.js";
     import { GULF_LINK_CASE } from "./gulf-link-case.js";
     import { GULF_LINK_COPY } from "./gulf-link-copy.js";
+    import { GUIDE_COPY } from "./guide-copy.js";
 
     const locale = {
       zh: {
@@ -906,6 +950,25 @@
       renderMatrix();
       renderGroups();
       renderGulfChain();
+      renderGuide();
+    }
+
+    // ---- first-visit guide: what the page answers and how to read it (guide-copy.js).
+    function renderGuide() {
+      const g = GUIDE_COPY[lang];
+      const counts = { engage: summary.counts.ENGAGE_FIRST, verify: summary.counts.VERIFY_FIRST, hold: summary.counts.HOLD, exclude: summary.counts.EXCLUDE, total: summary.total };
+      document.getElementById("guide-open").textContent = g.open;
+      document.getElementById("guide-x").setAttribute("aria-label", g.closeLabel);
+      document.getElementById("guide-kicker").textContent = g.kicker;
+      document.getElementById("guide-title").textContent = g.title;
+      document.getElementById("guide-answer").textContent = fill(g.answer, counts);
+      document.getElementById("guide-steps-title").textContent = g.stepsTitle;
+      document.getElementById("guide-steps").innerHTML = g.steps.map((step) => `<li>${esc(fill(step, counts))}</li>`).join("");
+      document.getElementById("guide-labels-title").textContent = g.labelsTitle;
+      document.getElementById("guide-tiers").innerHTML = g.tiers.map((x) => `<li class="${x.tier}"><b>${esc(x.name)}</b><span>${esc(x.means)}</span></li>`).join("");
+      document.getElementById("guide-badges").textContent = g.badges;
+      document.getElementById("guide-demo").textContent = g.demo;
+      document.getElementById("guide-go").textContent = g.close;
     }
 
     // ---- bring your own product and market (own-list.js): in memory only, nothing is stored or sent.
@@ -1119,11 +1182,24 @@
     });
 
     document.getElementById("lang-switch").addEventListener("click", () => { lang = lang === "zh" ? "en" : "zh"; render(); renderOwn(); });
+    const guide = document.getElementById("guide");
+    const openGuide = () => { if (!guide.open) guide.showModal(); };
+    const closeGuide = () => { if (guide.open) guide.close(); };
+    document.getElementById("guide-open").addEventListener("click", openGuide);
+    document.getElementById("guide-x").addEventListener("click", closeGuide);
+    document.getElementById("guide-go").addEventListener("click", closeGuide);
+    guide.addEventListener("click", (e) => { if (e.target === guide) closeGuide(); }); // a click on the dimmed backdrop
+    guide.addEventListener("close", () => { try { sessionStorage.setItem("old-guide-seen", "1"); } catch {} document.getElementById("guide-open").focus({ preventScroll: true }); });
     render();
     renderOwn();
     const wantsGulf = location.hash === "#gulf-chain";
+    const deepLink = wantsGulf || location.hash === "#mode-own" || location.hash === "#mode-gap";
     setMode(location.hash === "#mode-own" ? "own" : location.hash === "#mode-gap" ? "gap" : "sample");
     if (wantsGulf) document.getElementById("gulf-chain").scrollIntoView({ block: "start" });
+    // Open the guide once per visit for a first-time reader; a link into a section skips it, ?guide=0 turns it off.
+    let seen = false;
+    try { seen = sessionStorage.getItem("old-guide-seen") === "1"; } catch {}
+    if (!seen && !deepLink && new URLSearchParams(location.search).get("guide") !== "0") openGuide();
   </script>
 </body>
 </html>
