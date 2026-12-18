@@ -170,14 +170,6 @@
       padding: 10px; cursor: pointer;
     }
     .evidence-toggle:hover { background: #e4e8df; }
-    .handoff-action {
-      display: block; width: calc(100% - 32px); margin: 0 16px 12px;
-      padding: 9px 12px; border: 1px solid var(--forest); border-radius: 8px;
-      background: #fff; color: var(--forest); font: inherit; font-size: 13px;
-      font-weight: 700; text-align: center; cursor: pointer;
-    }
-    .handoff-action:hover { background: var(--paper); }
-    .no-export { margin: 0 16px 12px; font-size: 12.5px; color: var(--muted); }
     .evidence { display: none; padding: 14px 16px 18px; border-top: 1px solid var(--line); background: #fafbf7; font-size: 13.5px; }
     .card.open .evidence { display: block; }
     .evidence h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 14px 0 6px; }
@@ -338,6 +330,35 @@
       .matrix td.acct::before { content: none; }
     }
 
+    /* first-visit guide */
+    .header-help { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 16px; max-width: 640px; margin: 8px auto 0; }
+    .header-help .method-note { margin: 0; }
+    .header-help .method-note[open] { flex-basis: 100%; }
+    .guide-open { display: inline-flex; align-items: center; gap: 5px; margin: 0; border: 1px solid var(--amber); border-radius: 999px; background: #fff8ec; color: var(--amber); padding: 2px 10px 2px 4px; font: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.5; cursor: pointer; }
+    .guide-open::before { content: "?"; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--amber); color: #fff; font-size: 11px; }
+    .guide-open:hover, .guide-open:focus-visible { background: #fdeccc; }
+    .guide-open:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+    dialog.guide { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 18px 50px rgba(23,39,31,0.28); overflow: auto; }
+    dialog.guide::backdrop { background: rgba(23,39,31,0.55); }
+    .guide-body { padding: 22px 22px 18px; position: relative; }
+    .guide-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+    .guide-x:hover, .guide-x:focus-visible { background: var(--paper); color: var(--ink); }
+    .guide .kicker { text-align: left; }
+    .guide h2 { margin: 4px 0 10px; font-size: 21px; padding-right: 30px; }
+    .guide-answer { margin: 0 0 14px; font-size: 15px; background: var(--bone); border-left: 3px solid var(--forest); border-radius: 6px; padding: 10px 12px; }
+    .guide h3 { margin: 14px 0 6px; font-size: 14px; color: var(--forest); }
+    .guide-steps { margin: 0; padding-left: 20px; font-size: 14px; }
+    .guide-steps li { margin: 5px 0; }
+    .guide-tiers { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 13.5px; }
+    .guide-tiers li { display: grid; grid-template-columns: 6.6em 1fr; gap: 8px; align-items: baseline; }
+    .guide-tiers b { display: inline-block; text-align: center; border-radius: 999px; padding: 1px 8px; font-size: 12.5px; color: #fff; background: var(--g, #8d8079); }
+    .guide-tiers .ENGAGE_FIRST b { --g: #2f6b4f; } .guide-tiers .VERIFY_FIRST b { --g: #b48a1d; } .guide-tiers .HOLD b { --g: #c0614c; } .guide-tiers .EXCLUDE b { --g: #8d8079; }
+    .guide-badges { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+    .guide-demo { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+    .guide-go { display: block; width: 100%; margin-top: 14px; border: 0; border-radius: 10px; background: var(--forest); color: #fff; padding: 11px 14px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .guide-go:hover, .guide-go:focus-visible { background: #173b2c; }
+    @media (max-width: 420px) { .guide-body { padding: 18px 16px 14px; } .guide h2 { font-size: 19px; } .guide-tiers li { grid-template-columns: 1fr; gap: 2px; } .guide-tiers b { justify-self: start; } }
+
     /* portfolio navigation bar */
     .portfolio-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px; padding: 10px 18px; background: #f4f5f0; border-bottom: 1px solid #d9ded4; font-size: 13px; line-height: 1.45; font-family: inherit; }
     .portfolio-nav a { color: #1f4d3a; font-weight: 700; text-decoration: none; }
@@ -357,8 +378,11 @@
       <h1 data-copy="title">還沒談條件之前，該先接觸誰？</h1>
       <p class="sub" data-copy="sub">名單不是越長越好：每個值得談的買家，都要說得出理由。</p>
       <div class="answer-strip" id="answer-strip" role="list"></div>
+      <div class="header-help">
+      <button type="button" class="guide-open" id="guide-open" aria-haspopup="dialog" aria-controls="guide">第一次來？30 秒看懂這頁</button>
       <details class="method-note"><summary data-copy="methodTitle">這份示範怎麼做出來</summary>
       <p class="capability-note" data-copy="capabilityNote">這類工作可結合公開網頁研究、公司資料補充與自動分類。本例展示的是公開網頁證據，由人檢查判讀與未知之處；未指明使用特定付費資料庫。</p></details>
+      </div>
       <div class="scenario" id="scenario">
         <span class="scenario-label" data-copy="scenarioLabel">示範情境</span>
         <p data-copy="scenario">一家示範用的出口商，想打開歐洲、北美與中東市場。它沒有現成名單，也不知道先找誰。下面是第一批示範候選：哪些值得先接觸、哪些要先查證、哪些先放下，每一家都附理由。本頁不會上網搜尋，證據是預先整理的公開網頁資料，由人判讀。</p>
@@ -466,9 +490,24 @@
     <p class="foot"><strong data-copy="footStrong">名單 ≠ 合格商機名單。</strong> <span data-copy="footBody"></span></p>
   </div>
 
+  <dialog class="guide" id="guide" aria-labelledby="guide-title">
+    <div class="guide-body">
+      <button type="button" class="guide-x" id="guide-x" aria-label="關閉導覽">×</button>
+      <p class="kicker" id="guide-kicker"></p>
+      <h2 id="guide-title"></h2>
+      <p class="guide-answer" id="guide-answer"></p>
+      <h3 id="guide-steps-title"></h3>
+      <ol class="guide-steps" id="guide-steps"></ol>
+      <h3 id="guide-labels-title"></h3>
+      <ul class="guide-tiers" id="guide-tiers"></ul>
+      <p class="guide-badges" id="guide-badges"></p>
+      <p class="guide-demo" id="guide-demo"></p>
+      <button type="button" class="guide-go" id="guide-go"></button>
+    </div>
+  </dialog>
+
   <script type="module">
     import { records } from "./records.js";
-    import { buildIntakeProposal } from "./cdd-intake-proposal.js";
     import { MARKETS, REGIONS, marketFor } from "./markets.js";
     import { categoryKeysFor } from "./category-map.js";
     import { TIERS, qualify, rankRecords, summarize } from "./qualification.js";
@@ -479,6 +518,7 @@
     import { buildBrief, briefToMarkdown } from "./own-brief.js";
     import { GULF_LINK_CASE } from "./gulf-link-case.js";
     import { GULF_LINK_COPY } from "./gulf-link-copy.js";
+    import { GUIDE_COPY } from "./guide-copy.js";
 
     const locale = {
       zh: {
@@ -520,7 +560,7 @@
           ENGAGE_FIRST: "下一步：準備產品類別專屬的接觸方式，並同步查證下方的市場項目。",
           VERIFY_FIRST: "下一步：先補證據，再決定是否開發：{reasons}。",
           HOLD: "下一步：現階段不投入：{reasons}。",
-          EXCLUDE: "不投入，也不匯出：{reasons}。",
+          EXCLUDE: "不投入：{reasons}。",
         },
         engageMoves: {
           R1: "下一步：先釐清「哪些 SPC/LVT 系列委外亞洲生產、哪些自產」，並預先對齊英國合規文件再約談。",
@@ -535,7 +575,6 @@
           "目標市場品牌官網型錄頁（觀察產品價位空缺，順手濾掉純製造工廠）",
           "公司 About / Sourcing / Sustainability 公開頁面（確認有無海外或亞洲供應鏈描述）",
         ],
-        noExport: "不提供匯出：這筆被關卡排除，不應交給商務決策工作台。",
         cols: { account: "公司", country: "國家", tier: "分層", why: "主要原因", barrier: "進場難度", currency: "幣別" },
         marketTitle: "市場層 · 領域學習（使用前須逐項查證）", country: "國家", currency: "幣別",
         checksTitle: "報價前要確認的項目", noChecks: "這個產品類別與種子產品類別沒有交集，因此不列出任何查核項目。",
@@ -546,7 +585,7 @@
         nextPathLink: "接著看：海外市場與商業判斷 ↗", nextLink: "回到作品集 ↗",
         footStrong: "找到公司，不等於找到值得優先開發的買家。", footBody: "每項判斷都附有來源；未知之處會明確標示。從公開網頁找資料、核對證據與矛盾，再由人做商業判斷。",
         buyer: "買方契合", category: "產品類別契合", import: "進口開放度", asia: "亞洲採購", barrier: "進場難度",
-        export: "匯出工作台提案 · JSON", evidence: "展開完整來源、未知項目與市場清單", hide: "收起完整明細", why: "WHY（附來源）", whyNot: "WHY NOT／矛盾證據", sources: "證據來源", unknown: "查無公開資料", anonymized: "匿名資料",
+        evidence: "展開完整來源、未知項目與市場清單", hide: "收起完整明細", why: "值得談的理由（附來源）", whyNot: "要小心的地方／矛盾證據", sources: "證據來源", unknown: "查無公開資料", anonymized: "匿名資料",
         categoryLabel: "產品類別",
         navLabel: "作品集導覽", navBack: "← 回作品集", navPos: "開發前 · 還沒談條件之前，該先接觸誰？", navNext: "下一個：這筆訂單現在能不能接？",
       },
@@ -589,7 +628,7 @@
           ENGAGE_FIRST: "Next: prepare a category-specific approach and verify the market checks below in parallel.",
           VERIFY_FIRST: "Next: close the evidence gap before deciding: {reasons}.",
           HOLD: "Next: do not invest now: {reasons}.",
-          EXCLUDE: "Do not pursue and do not export: {reasons}.",
+          EXCLUDE: "Do not pursue: {reasons}.",
         },
         engageMoves: {
           R1: "Next: clarify which rigid-core lines are outsourced to Asia vs. made in-house, and align UK compliance docs first.",
@@ -604,7 +643,6 @@
           "Target-market brand catalogs (spot price-tier gaps where your line fits without replacing their core supplier)",
           "Company About / Sourcing / Sustainability pages (check for overseas or Asia supply-chain disclosures)",
         ],
-        noExport: "No export: this account was excluded by a gate and should not be handed to the Commercial Decision Desk.",
         cols: { account: "Account", country: "Country", tier: "Tier", why: "Main reason", barrier: "Entry barrier", currency: "Currency" },
         marketTitle: "Market layer · domain learning (verify each item before use)", country: "Country", currency: "Currency",
         checksTitle: "Checks to clear before quoting", noChecks: "This category does not touch a seed category, so no checks are listed.",
@@ -615,7 +653,7 @@
         nextPathLink: "Next: overseas market and commercial judgment ↗", nextLink: "Back to portfolio ↗",
         footStrong: "Finding a company is not the same as finding a buyer worth prioritizing.", footBody: "Claims carry sources; unknowns stay labeled. Public-web research → evidence qualification → contradiction checking → human commercial judgment.",
         buyer: "Buyer Fit", category: "Category Fit", import: "Import Openness", asia: "Asia Sourcing", barrier: "Entry Barrier",
-        export: "Export decision-desk proposal · JSON", evidence: "View full sources, Not public & market checks", hide: "Hide full details", why: "WHY (with sources)", whyNot: "WHY NOT / contradictory evidence", sources: "Evidence sources", unknown: "Not public", anonymized: "ANONYMIZED",
+        evidence: "View full sources, Not public & market checks", hide: "Hide full details", why: "WHY (with sources)", whyNot: "WHY NOT / contradictory evidence", sources: "Evidence sources", unknown: "Not public", anonymized: "ANONYMIZED",
         categoryLabel: "Category",
         navLabel: "Portfolio navigation", navBack: "← Back to portfolio", navPos: "Before pursuing · Before any terms are discussed, who should we reach first?", navNext: "Next: can you take this order now?",
       },
@@ -629,7 +667,7 @@
       R5: { type: "壁材進口商／經銷商", category: "壁材", why: ["商業模式以進口壁材為主；第三方貿易情報平台出現進口紀錄（需驗證）"], whyNot: ["未找到官方網站——需要透過目錄或名錄建立接觸（驗證缺口）"], unknown: ["特定亞洲供應商", "採購量"], sources: ["第三方貿易資料庫", "商業名錄"] },
       R6: { type: "批發經銷商／自有品牌紡織品", category: "窗簾軟裝 · 布料", why: ["面向貿易客戶的窗簾布料與成品窗飾經銷商（主要來源）", "銷售多個國際品牌，顯示其產品包含進口商品（主要來源）"], whyNot: ["尚未確認亞洲採購——進口來源也可能是歐洲（進口開放度不等於亞洲採購）"], unknown: ["亞洲採購", "採購成品窗簾還是僅採購布料"], sources: ["公司頁面", "產業名錄"] },
       R7: { type: "工程用壁材經銷商", category: "工程用壁材", why: ["提供工程用壁材與設計解決方案，具專門產品線（主要來源）", "服務商業與設計產業客戶（輔助來源）"], whyNot: ["進口開放度與亞洲採購目前都查無公開資料，沒有任何一方的證據"], unknown: ["進口開放度", "亞洲採購", "採購決策權細節"], sources: ["公司網站", "產業名錄"] },
-      R8: { type: "進口商／家居裝飾批發商", category: "相鄰產品類別（家居裝飾／照明／配件）", why: ["註冊為家居裝飾與配件進口商（主要來源）", "擁有大型多產品類別目錄（輔助來源）"], whyNot: ["產品類別契合度為 WEAK——並非種子產品類別（壁材／窗飾／SPC-LVT）；進口活動不能抵銷產品類別不匹配（領域學習規則）"], unknown: ["種子產品類別是否具有商業意義", "亞洲採購"], sources: ["進口商註冊資料", "貿易名錄"] },
+      R8: { type: "進口商／家居裝飾批發商", category: "相鄰產品類別（家居裝飾／照明／配件）", why: ["註冊為家居裝飾與配件進口商（主要來源）", "擁有大型多產品類別目錄（輔助來源）"], whyNot: ["產品類別契合度弱——不是這家出口商的主力產品（壁材／窗飾／SPC-LVT 地板）；有進口也補不了產品對不上（判斷規則）"], unknown: ["種子產品類別是否具有商業意義", "亞洲採購"], sources: ["進口商註冊資料", "貿易名錄"] },
       R9: { type: "垂直整合的地板製造商", category: "SPC／LVT 地板", why: ["自有擠出與壓合產線，生產剛性核心地板（主要來源）"], whyNot: ["它採購的是原料與機械，不是成品地板：對這些客戶而言它是競爭者，不是買方（主要來源）"], unknown: ["是否曾把溢單外包"], sources: ["公司生產頁面", "貿易產業報導"] },
       R10: { type: "有自有品牌系列的區域零售連鎖", category: "SPC／LVT 地板 · 壁材", why: ["在區域門市網絡販售自有品牌地板與壁材系列（主要來源）"], whyNot: ["其公開採購政策承諾自有品牌採用歐洲製造，並表明不偏好長途採購（主要來源）：有明確證據反對亞洲採購"], unknown: ["政策涵蓋全部系列或只涵蓋主力系列", "自有品牌以外的工程採購"], sources: ["公開採購政策", "貿易名錄"] },
       R11: { type: "油漆、塗料與裝飾材料經銷商", category: "油漆與塗料 · 壁材（次要產品線）", why: ["透過大型港口進口裝飾材料，並將壁材列為次要產品線（主要來源）", "公開產品目錄可見亞洲原產商品（主要來源）"], whyNot: ["壁材只是油漆與塗料之外的副線，種子產品類別的商業比重不明（產品類別只部分契合）"], unknown: ["壁材占營收的比例", "壁材採購決策由誰負責"], sources: ["公司產品目錄", "產業名錄"] },
@@ -654,6 +692,11 @@
       if (["UNKNOWN", "MAYBE", "PARTIAL", "MEDIUM"].includes(v)) return "unk";
       return "weak"; // WEAK, LOW, NO
     }
+    // Chinese readers see the level words in Chinese; the data and the colour classes keep the English codes.
+    const LEVEL_ZH = { HIGH: "高", MEDIUM: "中", LOW: "低", STRONG: "強", PARTIAL: "部分", WEAK: "弱", YES: "有", NO: "沒有", CONFIRMED: "已確認", UNKNOWN: "查不到", MAYBE: "可能" };
+    const SOURCE_ZH = { PRIMARY: "第一手", SUPPORTING: "輔助", VERIFICATION_REQUIRED: "待查證" };
+    const lv = (v) => (lang === "zh" && LEVEL_ZH[v]) || v;
+    const srcTier = (v) => (lang === "zh" && SOURCE_ZH[v]) || v;
     const valSpan = (v) => `<span class="val-${signalClass(v) === "ok" ? "hi" : signalClass(v) === "unk" ? "unk" : "weak"}">${esc(v)}</span>`;
     const marketName = (r) => L(MARKETS[r.market?.country]?.name) || "—";
     const visible = () => ranked.filter(({ record, q }) => (state.tier === "ALL" || q.tier === state.tier) && (state.region === "ALL" || MARKETS[record.market?.country]?.region === state.region));
@@ -742,7 +785,7 @@
             <td data-label="${cols.country}">${esc(marketName(r))}</td>
             <td data-label="${cols.tier}"><span class="tag tier-${q.tier}">${t("tierLabel")[q.tier]}</span></td>
             <td data-label="${cols.why}">${esc(reasonList(q.reasons))}</td>
-            <td data-label="${cols.barrier}"><b>${esc(q.barrier)}</b></td>
+            <td data-label="${cols.barrier}"><b>${esc(lv(q.barrier))}</b></td>
             <td data-label="${cols.currency}">${esc(m?.currency ?? "—")}</td></tr>`;
         }).join("") + "</tbody>";
       table.querySelectorAll("tbody tr[data-id]").forEach((tr) => {
@@ -783,9 +826,6 @@
         : fill(t("move")[q.tier], { reasons });
       const frontWhy = (localized.why || r.why)[0] || "—";
       const frontWatch = (localized.whyNot || r.whyNot)[0] || "—";
-      const exportBlock = q.tier === "EXCLUDE"
-        ? `<p class="no-export">${t("noExport")}</p>`
-        : `<button class="handoff-action" type="button" data-record-id="${r.id}">${t("export")}</button>`;
       el.innerHTML = `
         <div class="card-head">
           <div class="id">${r.id} · ${t("anonymized")} · ${r.basis === "SYNTHETIC_ARCHETYPE" ? t("basisSyn") : t("basisRep")}</div>
@@ -795,11 +835,11 @@
           <div class="meta">${t("country")}: ${esc(marketName(r))}</div>
           <div class="tags">
             <span class="tag tier-${q.tier}">${t("tierLabel")[q.tier]}</span>
-            <span class="tag ${signalClass(r.buyerFit)}">${t("buyer")} ${esc(r.buyerFit)}</span>
-            <span class="tag ${signalClass(r.categoryFit)}">${t("category")} ${esc(r.categoryFit)}</span>
-            <span class="tag ${signalClass(r.importOpenness)}">${t("import")} ${esc(r.importOpenness)}</span>
-            <span class="tag ${signalClass(r.originSourcing)}">${t("asia")} ${esc(r.originSourcing)}</span>
-            <span class="tag barrier">${t("barrier")} ${esc(r.entryBarrier)}</span>
+            <span class="tag ${signalClass(r.buyerFit)}">${t("buyer")} ${esc(lv(r.buyerFit))}</span>
+            <span class="tag ${signalClass(r.categoryFit)}">${t("category")} ${esc(lv(r.categoryFit))}</span>
+            <span class="tag ${signalClass(r.importOpenness)}">${t("import")} ${esc(lv(r.importOpenness))}</span>
+            <span class="tag ${signalClass(r.originSourcing)}">${t("asia")} ${esc(lv(r.originSourcing))}</span>
+            <span class="tag barrier">${t("barrier")} ${esc(lv(r.entryBarrier))}</span>
           </div>
         </div>
         <div class="evidence-front">
@@ -807,7 +847,6 @@
           <div><strong>${t("frontWatch")}</strong><p>${esc(frontWatch)}</p></div>
         </div>
         <p class="first-move">${esc(move)}</p>
-        ${exportBlock}
         <button class="evidence-toggle" type="button" aria-expanded="false">${t("evidence")}</button>
         <div class="evidence">
           <h4>${t("why")}</h4>
@@ -815,22 +854,11 @@
           <h4>${t("whyNot")}</h4>
           <ul>${(localized.whyNot || r.whyNot).map((w) => `<li>${esc(w)}</li>`).join("")}</ul>
           <h4>${t("sources")}</h4>
-          <ul>${r.sources.map((s, i) => `<li>${esc((localized.sources || [])[i] || s.note)} <span class="tier ${s.tier}">${s.tier}</span></li>`).join("")}</ul>
+          <ul>${r.sources.map((s, i) => `<li>${esc((localized.sources || [])[i] || s.note)} <span class="tier ${s.tier}">${esc(srcTier(s.tier))}</span></li>`).join("")}</ul>
           <h4>${t("unknown")}</h4>
           <div class="unknown-box">${(localized.unknown || r.unknown).map((u) => `<div>· ${esc(u)}</div>`).join("")}</div>
           ${marketLens(r)}
         </div>`;
-      const button = el.querySelector(".handoff-action");
-      if (button) button.addEventListener("click", () => {
-        const proposal = buildIntakeProposal(r);
-        const blob = new Blob([JSON.stringify(proposal, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const anchor = document.createElement("a");
-        anchor.href = url;
-        anchor.download = `Buyer-Intake-Proposal-${r.id}.json`;
-        anchor.click();
-        URL.revokeObjectURL(url);
-      });
       const evBtn = el.querySelector(".evidence-toggle");
       evBtn.addEventListener("click", () => {
         const isOpen = el.classList.toggle("open");
@@ -885,7 +913,7 @@
       const next = "https://apchen1978.github.io/commercial-decision-desk/" + (lang === "en" ? "?lang=en" : "") + "#mode-sample";
       const nav = document.getElementById("portfolio-nav");
       nav.setAttribute("aria-label", t("navLabel"));
-      nav.innerHTML = `<a href="${portfolioUrl("#three-questions")}">${esc(t("navBack"))}</a><span class="pos">${esc(t("navPos"))}</span><span class="links"><a href="${next}">${esc(t("navNext"))} →</a></span>`;
+      nav.innerHTML = `<a href="${portfolioUrl("#overseas-lead-discovery")}">${esc(t("navBack"))}</a><span class="pos">${esc(t("navPos"))}</span><span class="links"><a href="${next}">${esc(t("navNext"))} →</a></span>`;
     }
 
     function render() {
@@ -906,6 +934,25 @@
       renderMatrix();
       renderGroups();
       renderGulfChain();
+      renderGuide();
+    }
+
+    // ---- first-visit guide: what the page answers and how to read it (guide-copy.js).
+    function renderGuide() {
+      const g = GUIDE_COPY[lang];
+      const counts = { engage: summary.counts.ENGAGE_FIRST, verify: summary.counts.VERIFY_FIRST, hold: summary.counts.HOLD, exclude: summary.counts.EXCLUDE, total: summary.total };
+      document.getElementById("guide-open").textContent = g.open;
+      document.getElementById("guide-x").setAttribute("aria-label", g.closeLabel);
+      document.getElementById("guide-kicker").textContent = g.kicker;
+      document.getElementById("guide-title").textContent = g.title;
+      document.getElementById("guide-answer").textContent = fill(g.answer, counts);
+      document.getElementById("guide-steps-title").textContent = g.stepsTitle;
+      document.getElementById("guide-steps").innerHTML = g.steps.map((step) => `<li>${esc(fill(step, counts))}</li>`).join("");
+      document.getElementById("guide-labels-title").textContent = g.labelsTitle;
+      document.getElementById("guide-tiers").innerHTML = g.tiers.map((x) => `<li class="${x.tier}"><b>${esc(x.name)}</b><span>${esc(x.means)}</span></li>`).join("");
+      document.getElementById("guide-badges").textContent = g.badges;
+      document.getElementById("guide-demo").textContent = g.demo;
+      document.getElementById("guide-go").textContent = g.close;
     }
 
     // ---- bring your own product and market (own-list.js): in memory only, nothing is stored or sent.
@@ -1119,11 +1166,24 @@
     });
 
     document.getElementById("lang-switch").addEventListener("click", () => { lang = lang === "zh" ? "en" : "zh"; render(); renderOwn(); });
+    const guide = document.getElementById("guide");
+    const openGuide = () => { if (!guide.open) guide.showModal(); };
+    const closeGuide = () => { if (guide.open) guide.close(); };
+    document.getElementById("guide-open").addEventListener("click", openGuide);
+    document.getElementById("guide-x").addEventListener("click", closeGuide);
+    document.getElementById("guide-go").addEventListener("click", closeGuide);
+    guide.addEventListener("click", (e) => { if (e.target === guide) closeGuide(); }); // a click on the dimmed backdrop
+    guide.addEventListener("close", () => { try { sessionStorage.setItem("old-guide-seen", "1"); } catch {} document.getElementById("guide-open").focus({ preventScroll: true }); });
     render();
     renderOwn();
     const wantsGulf = location.hash === "#gulf-chain";
+    const deepLink = wantsGulf || location.hash === "#mode-own" || location.hash === "#mode-gap";
     setMode(location.hash === "#mode-own" ? "own" : location.hash === "#mode-gap" ? "gap" : "sample");
     if (wantsGulf) document.getElementById("gulf-chain").scrollIntoView({ block: "start" });
+    // Open the guide once per visit for a first-time reader; a link into a section skips it, ?guide=0 turns it off.
+    let seen = false;
+    try { seen = sessionStorage.getItem("old-guide-seen") === "1"; } catch {}
+    if (!seen && !deepLink && new URLSearchParams(location.search).get("guide") !== "0") openGuide();
   </script>
 </body>
 </html>
