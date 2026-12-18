@@ -170,14 +170,6 @@
       padding: 10px; cursor: pointer;
     }
     .evidence-toggle:hover { background: #e4e8df; }
-    .handoff-action {
-      display: block; width: calc(100% - 32px); margin: 0 16px 12px;
-      padding: 9px 12px; border: 1px solid var(--forest); border-radius: 8px;
-      background: #fff; color: var(--forest); font: inherit; font-size: 13px;
-      font-weight: 700; text-align: center; cursor: pointer;
-    }
-    .handoff-action:hover { background: var(--paper); }
-    .no-export { margin: 0 16px 12px; font-size: 12.5px; color: var(--muted); }
     .evidence { display: none; padding: 14px 16px 18px; border-top: 1px solid var(--line); background: #fafbf7; font-size: 13.5px; }
     .card.open .evidence { display: block; }
     .evidence h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 14px 0 6px; }
@@ -516,7 +508,6 @@
 
   <script type="module">
     import { records } from "./records.js";
-    import { buildIntakeProposal } from "./cdd-intake-proposal.js";
     import { MARKETS, REGIONS, marketFor } from "./markets.js";
     import { categoryKeysFor } from "./category-map.js";
     import { TIERS, qualify, rankRecords, summarize } from "./qualification.js";
@@ -569,7 +560,7 @@
           ENGAGE_FIRST: "下一步：準備產品類別專屬的接觸方式，並同步查證下方的市場項目。",
           VERIFY_FIRST: "下一步：先補證據，再決定是否開發：{reasons}。",
           HOLD: "下一步：現階段不投入：{reasons}。",
-          EXCLUDE: "不投入，也不匯出：{reasons}。",
+          EXCLUDE: "不投入：{reasons}。",
         },
         engageMoves: {
           R1: "下一步：先釐清「哪些 SPC/LVT 系列委外亞洲生產、哪些自產」，並預先對齊英國合規文件再約談。",
@@ -584,7 +575,6 @@
           "目標市場品牌官網型錄頁（觀察產品價位空缺，順手濾掉純製造工廠）",
           "公司 About / Sourcing / Sustainability 公開頁面（確認有無海外或亞洲供應鏈描述）",
         ],
-        noExport: "不提供匯出：這筆被關卡排除，不應交給商務決策工作台。",
         cols: { account: "公司", country: "國家", tier: "分層", why: "主要原因", barrier: "進場難度", currency: "幣別" },
         marketTitle: "市場層 · 領域學習（使用前須逐項查證）", country: "國家", currency: "幣別",
         checksTitle: "報價前要確認的項目", noChecks: "這個產品類別與種子產品類別沒有交集，因此不列出任何查核項目。",
@@ -595,7 +585,7 @@
         nextPathLink: "接著看：海外市場與商業判斷 ↗", nextLink: "回到作品集 ↗",
         footStrong: "找到公司，不等於找到值得優先開發的買家。", footBody: "每項判斷都附有來源；未知之處會明確標示。從公開網頁找資料、核對證據與矛盾，再由人做商業判斷。",
         buyer: "買方契合", category: "產品類別契合", import: "進口開放度", asia: "亞洲採購", barrier: "進場難度",
-        export: "匯出工作台提案 · JSON", evidence: "展開完整來源、未知項目與市場清單", hide: "收起完整明細", why: "WHY（附來源）", whyNot: "WHY NOT／矛盾證據", sources: "證據來源", unknown: "查無公開資料", anonymized: "匿名資料",
+        evidence: "展開完整來源、未知項目與市場清單", hide: "收起完整明細", why: "值得談的理由（附來源）", whyNot: "要小心的地方／矛盾證據", sources: "證據來源", unknown: "查無公開資料", anonymized: "匿名資料",
         categoryLabel: "產品類別",
         navLabel: "作品集導覽", navBack: "← 回作品集", navPos: "開發前 · 還沒談條件之前，該先接觸誰？", navNext: "下一個：這筆訂單現在能不能接？",
       },
@@ -638,7 +628,7 @@
           ENGAGE_FIRST: "Next: prepare a category-specific approach and verify the market checks below in parallel.",
           VERIFY_FIRST: "Next: close the evidence gap before deciding: {reasons}.",
           HOLD: "Next: do not invest now: {reasons}.",
-          EXCLUDE: "Do not pursue and do not export: {reasons}.",
+          EXCLUDE: "Do not pursue: {reasons}.",
         },
         engageMoves: {
           R1: "Next: clarify which rigid-core lines are outsourced to Asia vs. made in-house, and align UK compliance docs first.",
@@ -653,7 +643,6 @@
           "Target-market brand catalogs (spot price-tier gaps where your line fits without replacing their core supplier)",
           "Company About / Sourcing / Sustainability pages (check for overseas or Asia supply-chain disclosures)",
         ],
-        noExport: "No export: this account was excluded by a gate and should not be handed to the Commercial Decision Desk.",
         cols: { account: "Account", country: "Country", tier: "Tier", why: "Main reason", barrier: "Entry barrier", currency: "Currency" },
         marketTitle: "Market layer · domain learning (verify each item before use)", country: "Country", currency: "Currency",
         checksTitle: "Checks to clear before quoting", noChecks: "This category does not touch a seed category, so no checks are listed.",
@@ -664,7 +653,7 @@
         nextPathLink: "Next: overseas market and commercial judgment ↗", nextLink: "Back to portfolio ↗",
         footStrong: "Finding a company is not the same as finding a buyer worth prioritizing.", footBody: "Claims carry sources; unknowns stay labeled. Public-web research → evidence qualification → contradiction checking → human commercial judgment.",
         buyer: "Buyer Fit", category: "Category Fit", import: "Import Openness", asia: "Asia Sourcing", barrier: "Entry Barrier",
-        export: "Export decision-desk proposal · JSON", evidence: "View full sources, Not public & market checks", hide: "Hide full details", why: "WHY (with sources)", whyNot: "WHY NOT / contradictory evidence", sources: "Evidence sources", unknown: "Not public", anonymized: "ANONYMIZED",
+        evidence: "View full sources, Not public & market checks", hide: "Hide full details", why: "WHY (with sources)", whyNot: "WHY NOT / contradictory evidence", sources: "Evidence sources", unknown: "Not public", anonymized: "ANONYMIZED",
         categoryLabel: "Category",
         navLabel: "Portfolio navigation", navBack: "← Back to portfolio", navPos: "Before pursuing · Before any terms are discussed, who should we reach first?", navNext: "Next: can you take this order now?",
       },
@@ -703,6 +692,11 @@
       if (["UNKNOWN", "MAYBE", "PARTIAL", "MEDIUM"].includes(v)) return "unk";
       return "weak"; // WEAK, LOW, NO
     }
+    // Chinese readers see the level words in Chinese; the data and the colour classes keep the English codes.
+    const LEVEL_ZH = { HIGH: "高", MEDIUM: "中", LOW: "低", STRONG: "強", PARTIAL: "部分", WEAK: "弱", YES: "有", NO: "沒有", CONFIRMED: "已確認", UNKNOWN: "查不到", MAYBE: "可能" };
+    const SOURCE_ZH = { PRIMARY: "第一手", SUPPORTING: "輔助", VERIFICATION_REQUIRED: "待查證" };
+    const lv = (v) => (lang === "zh" && LEVEL_ZH[v]) || v;
+    const srcTier = (v) => (lang === "zh" && SOURCE_ZH[v]) || v;
     const valSpan = (v) => `<span class="val-${signalClass(v) === "ok" ? "hi" : signalClass(v) === "unk" ? "unk" : "weak"}">${esc(v)}</span>`;
     const marketName = (r) => L(MARKETS[r.market?.country]?.name) || "—";
     const visible = () => ranked.filter(({ record, q }) => (state.tier === "ALL" || q.tier === state.tier) && (state.region === "ALL" || MARKETS[record.market?.country]?.region === state.region));
@@ -791,7 +785,7 @@
             <td data-label="${cols.country}">${esc(marketName(r))}</td>
             <td data-label="${cols.tier}"><span class="tag tier-${q.tier}">${t("tierLabel")[q.tier]}</span></td>
             <td data-label="${cols.why}">${esc(reasonList(q.reasons))}</td>
-            <td data-label="${cols.barrier}"><b>${esc(q.barrier)}</b></td>
+            <td data-label="${cols.barrier}"><b>${esc(lv(q.barrier))}</b></td>
             <td data-label="${cols.currency}">${esc(m?.currency ?? "—")}</td></tr>`;
         }).join("") + "</tbody>";
       table.querySelectorAll("tbody tr[data-id]").forEach((tr) => {
@@ -832,9 +826,6 @@
         : fill(t("move")[q.tier], { reasons });
       const frontWhy = (localized.why || r.why)[0] || "—";
       const frontWatch = (localized.whyNot || r.whyNot)[0] || "—";
-      const exportBlock = q.tier === "EXCLUDE"
-        ? `<p class="no-export">${t("noExport")}</p>`
-        : `<button class="handoff-action" type="button" data-record-id="${r.id}">${t("export")}</button>`;
       el.innerHTML = `
         <div class="card-head">
           <div class="id">${r.id} · ${t("anonymized")} · ${r.basis === "SYNTHETIC_ARCHETYPE" ? t("basisSyn") : t("basisRep")}</div>
@@ -844,11 +835,11 @@
           <div class="meta">${t("country")}: ${esc(marketName(r))}</div>
           <div class="tags">
             <span class="tag tier-${q.tier}">${t("tierLabel")[q.tier]}</span>
-            <span class="tag ${signalClass(r.buyerFit)}">${t("buyer")} ${esc(r.buyerFit)}</span>
-            <span class="tag ${signalClass(r.categoryFit)}">${t("category")} ${esc(r.categoryFit)}</span>
-            <span class="tag ${signalClass(r.importOpenness)}">${t("import")} ${esc(r.importOpenness)}</span>
-            <span class="tag ${signalClass(r.originSourcing)}">${t("asia")} ${esc(r.originSourcing)}</span>
-            <span class="tag barrier">${t("barrier")} ${esc(r.entryBarrier)}</span>
+            <span class="tag ${signalClass(r.buyerFit)}">${t("buyer")} ${esc(lv(r.buyerFit))}</span>
+            <span class="tag ${signalClass(r.categoryFit)}">${t("category")} ${esc(lv(r.categoryFit))}</span>
+            <span class="tag ${signalClass(r.importOpenness)}">${t("import")} ${esc(lv(r.importOpenness))}</span>
+            <span class="tag ${signalClass(r.originSourcing)}">${t("asia")} ${esc(lv(r.originSourcing))}</span>
+            <span class="tag barrier">${t("barrier")} ${esc(lv(r.entryBarrier))}</span>
           </div>
         </div>
         <div class="evidence-front">
@@ -856,7 +847,6 @@
           <div><strong>${t("frontWatch")}</strong><p>${esc(frontWatch)}</p></div>
         </div>
         <p class="first-move">${esc(move)}</p>
-        ${exportBlock}
         <button class="evidence-toggle" type="button" aria-expanded="false">${t("evidence")}</button>
         <div class="evidence">
           <h4>${t("why")}</h4>
@@ -864,22 +854,11 @@
           <h4>${t("whyNot")}</h4>
           <ul>${(localized.whyNot || r.whyNot).map((w) => `<li>${esc(w)}</li>`).join("")}</ul>
           <h4>${t("sources")}</h4>
-          <ul>${r.sources.map((s, i) => `<li>${esc((localized.sources || [])[i] || s.note)} <span class="tier ${s.tier}">${s.tier}</span></li>`).join("")}</ul>
+          <ul>${r.sources.map((s, i) => `<li>${esc((localized.sources || [])[i] || s.note)} <span class="tier ${s.tier}">${esc(srcTier(s.tier))}</span></li>`).join("")}</ul>
           <h4>${t("unknown")}</h4>
           <div class="unknown-box">${(localized.unknown || r.unknown).map((u) => `<div>· ${esc(u)}</div>`).join("")}</div>
           ${marketLens(r)}
         </div>`;
-      const button = el.querySelector(".handoff-action");
-      if (button) button.addEventListener("click", () => {
-        const proposal = buildIntakeProposal(r);
-        const blob = new Blob([JSON.stringify(proposal, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const anchor = document.createElement("a");
-        anchor.href = url;
-        anchor.download = `Buyer-Intake-Proposal-${r.id}.json`;
-        anchor.click();
-        URL.revokeObjectURL(url);
-      });
       const evBtn = el.querySelector(".evidence-toggle");
       evBtn.addEventListener("click", () => {
         const isOpen = el.classList.toggle("open");
@@ -934,7 +913,7 @@
       const next = "https://apchen1978.github.io/commercial-decision-desk/" + (lang === "en" ? "?lang=en" : "") + "#mode-sample";
       const nav = document.getElementById("portfolio-nav");
       nav.setAttribute("aria-label", t("navLabel"));
-      nav.innerHTML = `<a href="${portfolioUrl("#three-questions")}">${esc(t("navBack"))}</a><span class="pos">${esc(t("navPos"))}</span><span class="links"><a href="${next}">${esc(t("navNext"))} →</a></span>`;
+      nav.innerHTML = `<a href="${portfolioUrl("#overseas-lead-discovery")}">${esc(t("navBack"))}</a><span class="pos">${esc(t("navPos"))}</span><span class="links"><a href="${next}">${esc(t("navNext"))} →</a></span>`;
     }
 
     function render() {

@@ -20,7 +20,7 @@ export const GUIDE_COPY = {
       { tier: "HOLD", name: "暫緩", means: "現在不值得花時間，卡片上寫了原因" },
       { tier: "EXCLUDE", name: "排除", means: "不是買家，或碰到合規問題" },
     ],
-    badges: "HIGH、STRONG、YES、CONFIRMED 代表有利；MEDIUM、PARTIAL 代表普通；UNKNOWN 代表查不到；LOW、WEAK、NO 代表不利。只有「進場難度」反過來看：HIGH 是很難打進去，LOW 是容易。",
+    badges: "「高」「強」「有」「已確認」代表有利；「中」「部分」代表普通；「查不到」代表沒有公開資料；「低」「弱」「沒有」代表不利。只有「進場難度」反過來看：「高」是很難打進去，「低」是容易。",
     demo: "這是示範：公司名稱都已匿名或虛構，資料是事先整理好的。頁面不會上網搜尋，也不會寄出任何信。",
     close: "開始看",
     closeLabel: "關閉導覽",
