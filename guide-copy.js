@@ -9,7 +9,7 @@ export const GUIDE_COPY = {
     stepsTitle: "照這 4 步看",
     steps: [
       "看最上面的四個數字：{engage} 家先開發、{verify} 家先查證、{hold} 家暫緩、{exclude} 家排除。這就是結論。",
-      "往下滑，每張卡片是一家買家。最左邊的彩色標籤是判斷，「關鍵支持線索」是值得談的理由，「要注意」是風險。",
+      "往下滑，每張卡片是一家買家。第一個彩色標籤是判斷，「關鍵支持線索」是值得談的理由，「要注意／矛盾之處」是風險。",
       "卡片上的小標籤是五道檢查：是不是對的買家、產品對不對、有沒有在進口、有沒有向亞洲買、好不好打進去。",
       "頁面最下面有一筆中東飯店的示範單，可以接著看「這筆單能不能接」和「實際能賺多少」。",
     ],
@@ -33,7 +33,7 @@ export const GUIDE_COPY = {
     stepsTitle: "Read it in 4 steps",
     steps: [
       "Start with the four numbers at the top: {engage} engage first, {verify} verify first, {hold} on hold, {exclude} excluded. That is the answer.",
-      "Scroll down: each card is one buyer. The coloured tag on the left is the verdict, \"Key supporting clue\" is why it is worth a talk, and \"Friction\" is the risk.",
+      "Scroll down: each card is one buyer. The first coloured tag is the verdict, \"Key supporting clue\" is why it is worth a talk, and \"Friction / contradiction\" is the risk.",
       "The small tags on each card are five checks: right kind of buyer, right product, already importing, buys from Asia, and how hard it is to get in.",
       "At the bottom is one Middle East hotel deal. Follow it to see whether the order can be taken and what it really makes.",
     ],
