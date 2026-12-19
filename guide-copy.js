@@ -5,7 +5,7 @@ export const GUIDE_COPY = {
     open: "第一次來？30 秒看懂這頁",
     kicker: "使用導覽",
     title: "30 秒看懂這頁",
-    answer: "假設你是一家在亞洲生產壁材、窗簾布和地板的出口商，想把貨賣到歐美和中東。手上有 {total} 家海外買家名單，這頁幫你決定：先聯絡誰、誰要先查清楚、誰先別花時間。",
+    answer: "假設你是一家在亞洲生產壁材、窗簾布和地板的出口商，想把貨賣到歐美和中東。手上有 {total} 家海外買家名單，這頁幫你決定：先聯絡誰、誰要先查清楚、誰先別花時間。每家買家背後是兩步功課：背景調查（公開網頁證據與出處），以及合理性分析（為什麼值得談、哪裡要小心）。付款條件的試算，接在最下面的「實際能賺多少」。最後要聯絡誰、給不給帳期，仍由你決定。",
     stepsTitle: "照這 4 步看",
     steps: [
       "看最上面的四個數字：{engage} 家先開發、{verify} 家先查證、{hold} 家暫緩、{exclude} 家排除。這就是結論。",
@@ -29,7 +29,7 @@ export const GUIDE_COPY = {
     open: "New here? Read this page in 30 seconds",
     kicker: "Quick guide",
     title: "Read this page in 30 seconds",
-    answer: "Imagine you export wallcoverings, curtain fabric and flooring made in Asia, and you want to sell into Europe, North America and the Middle East. You have {total} overseas buyers on a list. This page tells you who to contact first, who to check first, and who is not worth your time yet.",
+    answer: "Imagine you export wallcoverings, curtain fabric and flooring made in Asia, and you want to sell into Europe, North America and the Middle East. You have {total} overseas buyers on a list. This page tells you who to contact first, who to check first, and who is not worth your time yet. Behind each buyer are two pieces of homework: a background check (public-web evidence, with sources) and a reasonableness analysis (why it is worth a talk, where to be careful). A what-if on payment terms follows at the bottom, in \"what it really makes\". Whom to approach, and whether to offer credit terms, stays your call.",
     stepsTitle: "Read it in 4 steps",
     steps: [
       "Start with the four numbers at the top: {engage} engage first, {verify} verify first, {hold} on hold, {exclude} excluded. That is the answer.",
