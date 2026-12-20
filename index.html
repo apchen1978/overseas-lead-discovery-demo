@@ -367,6 +367,15 @@
     .portfolio-nav .pos { color: #5c6b62; }
     .portfolio-nav .links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
     @media (min-width: 641px) { html { scroll-padding-top: 76px; } .portfolio-nav { position: sticky; top: 0; z-index: 100; } }
+    #first-contact{max-width:640px;margin:14px auto;text-align:left;background:var(--bone);border:1px solid var(--line);border-radius:14px;padding:14px}
+    #first-contact h2{margin:4px 0 10px;font-size:clamp(18px,2.6vw,24px);line-height:1.25}
+    .lead-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    #first-contact button{min-height:44px;font:inherit;font-size:15px;line-height:1.4;cursor:pointer;border:1px solid var(--forest);color:var(--forest);background:white;border-radius:10px;padding:10px;text-align:left}
+    #first-contact button[aria-pressed=true]{background:var(--forest);color:white}
+    #first-contact strong{display:block;margin-bottom:4px}
+    #pick-result:not(:empty){padding:10px 0;font-size:15px}
+    #pick-result p{margin:6px 0}
+    @media(max-width:600px){header h1{font-size:22px}.wrap{padding-top:12px}header{padding-bottom:6px}}
   </style>
 </head>
 <body>
@@ -377,15 +386,21 @@
       <p class="kicker" data-copy="kicker">海外客戶開發</p>
       <h1 data-copy="title">還沒談條件之前，該先接觸誰？</h1>
       <p class="sub" data-copy="sub">名單不是越長越好：每個值得談的買家，都要說得出理由。</p>
+      <section id="first-contact" aria-labelledby="pick-title">
+        <span class="kicker" id="pick-label"></span>
+        <h2 id="pick-title"></h2>
+        <div class="lead-pair">
+          <button type="button" data-lead="R4"></button>
+          <button type="button" data-lead="R5"></button>
+        </div>
+        <div id="pick-result" role="status"></div>
+        <button type="button" id="pick-reset" hidden></button>
+      </section>
       <div class="answer-strip" id="answer-strip" role="list"></div>
       <div class="header-help">
       <button type="button" class="guide-open" id="guide-open" aria-haspopup="dialog" aria-controls="guide">第一次來？30 秒看懂這頁</button>
       <details class="method-note"><summary data-copy="methodTitle">這份示範怎麼做出來</summary>
       <p class="capability-note" data-copy="capabilityNote">這類工作可結合公開網頁研究、公司資料補充與自動分類。本例展示的是公開網頁證據，由人檢查判讀與未知之處；未指明使用特定付費資料庫。</p></details>
-      </div>
-      <div class="scenario" id="scenario">
-        <span class="scenario-label" data-copy="scenarioLabel">示範情境</span>
-        <p data-copy="scenario">一家示範用的出口商，想打開歐洲、北美與中東市場。它沒有現成名單，也不知道先找誰。下面是第一批示範候選：哪些值得先接觸、哪些要先查證、哪些先放下，每一家都附理由。本頁不會上網搜尋，證據是預先整理的公開網頁資料，由人判讀。</p>
       </div>
     </header>
 
@@ -398,6 +413,10 @@
       </div>
     </section>
 
+      <div class="scenario" id="scenario">
+        <span class="scenario-label" data-copy="scenarioLabel">示範情境</span>
+        <p data-copy="scenario">一家示範用的出口商，想打開歐洲、北美與中東市場。它沒有現成名單，也不知道先找誰。下面是第一批示範候選：哪些值得先接觸、哪些要先查證、哪些先放下，每一家都附理由。本頁不會上網搜尋，證據是預先整理的公開網頁資料，由人判讀。</p>
+      </div>
     <div id="view-sample">
     <div class="stats">
       <div class="stat"><div class="n">44</div><div class="l" data-copy="stat1">家候選公司</div></div>
@@ -916,7 +935,47 @@
       nav.innerHTML = `<a href="${portfolioUrl("#overseas-lead-discovery")}">${esc(t("navBack"))}</a><span class="pos">${esc(t("navPos"))}</span><span class="links"><a href="${next}">${esc(t("navNext"))} →</a></span>`;
     }
 
+    let firstContact = null;
+    const pair = ranked.filter(({record}) => ["R4","R5"].includes(record.id));
+    function renderFirstContact() {
+      const zh = lang === "zh";
+      const root = document.getElementById("first-contact");
+      document.getElementById("pick-label").textContent = zh ? "匿名範例 · 既有名單" : "Anonymous sample · Existing list";
+      document.getElementById("pick-title").textContent = zh ? "兩家都能找得到，你先問誰？" : "Two leads. Who gets your first call?";
+      for (const {record} of pair) {
+        const button = root.querySelector('[data-lead="' + record.id + '"]');
+        const clue = record.id === "R4" ? (zh ? "壁材進口商，有海外辦公室" : "Wallcovering importer with overseas offices")
+          : (zh ? "壁材經銷商，可從名錄找窗口" : "Wallcovering distributor listed in a directory");
+        button.innerHTML = '<strong>' + record.id + ' · ' + esc(marketName(record)) + '</strong>' + clue;
+        button.setAttribute("aria-pressed", String(firstContact === record.id));
+      }
+      const result = document.getElementById("pick-result");
+      const reset = document.getElementById("pick-reset");
+      reset.hidden = firstContact === null;
+      reset.textContent = zh ? "重新選擇" : "Choose again";
+      result.replaceChildren();
+      if (!firstContact) return;
+      const priority = pair.find(item => item.q.tier === "ENGAGE_FIRST");
+      const verify = pair.find(item => item.q.reasons.includes("NO_PRIMARY_SOURCE"));
+      if (!priority || !verify) return;
+      const lead = priority.record;
+      const picked = firstContact === lead.id;
+      const evidence = (zh ? zhRecords[lead.id] : lead).why[0];
+      const reason = zh ? "R5 只有第三方進口紀錄，先找公司本身的佐證。" : "R5 has only third-party import records. Verify them with the company.";
+      const question = zh ? "先問 R4：「哪些壁材系列向外採購？由哪個辦公室負責選供應商？」" : "Ask R4: “Which wallcoverings do you source externally, and which office selects suppliers?”";
+      result.innerHTML = '<strong>' + (picked ? (zh ? "先問 R4" : "Start with R4") : (zh ? "R5 先查證，優先問 R4" : "Verify R5 first. Prioritize R4.")) + '</strong><p>' + esc(evidence) + '</p><p>' + reason + '</p><b>' + question + '</b>';
+    }
+    document.getElementById("first-contact").addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      firstContact = button.dataset.lead || null;
+      renderFirstContact();
+      if (!firstContact) document.querySelector("[data-lead]").focus({preventScroll:true});
+      document.getElementById("first-contact").scrollIntoView({block:"nearest",behavior:"instant"});
+    });
+
     function render() {
+      renderFirstContact();
       document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
       document.title = lang === "zh" ? "海外客戶開發 — 該先接觸誰 Demo" : "Overseas Lead Discovery — Who to Reach First Demo";
       document.querySelectorAll("[data-copy]").forEach((node) => { node.textContent = t(node.dataset.copy); });
@@ -962,13 +1021,14 @@
     const ownSelect = (field, values, current, i) => `<div class="own-field"><label for="own-${i}-${field}">${esc(oc().q[field])}</label><select id="own-${i}-${field}" data-field="${field}">${values.map((v) => `<option value="${v}"${v === current ? " selected" : ""}>${esc(oc().opt[v])}</option>`).join("")}</select></div>`;
     const ownCheck = (field, checked, i) => `<label class="own-check"><input type="checkbox" data-field="${field}"${checked ? " checked" : ""}> ${esc(oc().q[field])}</label>`;
 
-    function setMode(mode, { scroll = false } = {}) {
+    function setMode(mode, { scroll = false, updateHash = true } = {}) {
       state.mode = mode;
+      document.getElementById("first-contact").hidden = mode !== "sample";
       document.getElementById("view-sample").hidden = mode !== "sample";
       document.getElementById("view-own").hidden = mode !== "own";
       document.getElementById("view-gap").hidden = mode !== "gap";
       for (const card of document.querySelectorAll(".mode-card")) card.setAttribute("aria-pressed", String(card.dataset.mode === mode));
-      history.replaceState(null, "", `${location.pathname}${location.search}#mode-${mode}`);
+      if (updateHash) history.replaceState(null, "", `${location.pathname}${location.search}#mode-${mode}`);
       if (scroll) document.getElementById(mode === "own" ? "view-own" : mode === "gap" ? "view-gap" : "view-sample").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
@@ -1173,17 +1233,13 @@
     document.getElementById("guide-x").addEventListener("click", closeGuide);
     document.getElementById("guide-go").addEventListener("click", closeGuide);
     guide.addEventListener("click", (e) => { if (e.target === guide) closeGuide(); }); // a click on the dimmed backdrop
-    guide.addEventListener("close", () => { try { sessionStorage.setItem("old-guide-seen", "1"); } catch {} document.getElementById("guide-open").focus({ preventScroll: true }); });
+    guide.addEventListener("close", () => { document.getElementById("guide-open").focus({ preventScroll: true }); });
     render();
     renderOwn();
     const wantsGulf = location.hash === "#gulf-chain";
-    const deepLink = wantsGulf || location.hash === "#mode-own" || location.hash === "#mode-gap";
-    setMode(location.hash === "#mode-own" ? "own" : location.hash === "#mode-gap" ? "gap" : "sample");
+    setMode(location.hash === "#mode-own" ? "own" : location.hash === "#mode-gap" ? "gap" : "sample", { updateHash: false });
     if (wantsGulf) document.getElementById("gulf-chain").scrollIntoView({ block: "start" });
-    // Open the guide once per visit for a first-time reader; a link into a section skips it, ?guide=0 turns it off.
-    let seen = false;
-    try { seen = sessionStorage.getItem("old-guide-seen") === "1"; } catch {}
-    if (!seen && !deepLink && new URLSearchParams(location.search).get("guide") !== "0") openGuide();
+    if (new URLSearchParams(location.search).get("guide") === "1") openGuide();
   </script>
 </body>
 </html>

@@ -39,6 +39,23 @@ try {
       const tag = `${lang}@${width}`;
       await page.viewport(width);
       page.resetProblems();
+      await page.goto(`${server.url}/index.html?lang=${lang}`);
+      check(await page.eval(`!document.querySelector("dialog[open]") && document.querySelector("[data-lead]").getBoundingClientRect().top >= 0 && document.querySelector("[data-lead]").getBoundingClientRect().bottom <= innerHeight`), `${tag}: the first pick is visible without a guide`);
+      const exercise = await page.eval(`(() => {
+        const panel = document.getElementById("first-contact");
+        const rows = document.querySelectorAll("#groups article").length;
+        const choices = [...panel.querySelectorAll("[data-lead]")];
+        return choices.length === 2 && choices.every(button => {
+          button.click();
+          const reply = document.getElementById("pick-result").innerText;
+          document.getElementById("pick-reset").click();
+          return reply.includes("R4") && reply.includes("R5") && /第三方|third-party/.test(reply)
+            && !document.getElementById("pick-result").textContent
+            && rows === document.querySelectorAll("#groups article").length;
+        });
+      })()`);
+      check(exercise, `${tag}: both choices reveal evidence and reset without filtering the list`);
+
       // A fragment-only navigation would keep the previous viewport’s filters and mode.
       await page.goto("about:blank");
       await page.goto(`${server.url}/index.html?lang=${lang}#mode-sample`);
