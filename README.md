@@ -9,3 +9,7 @@ questions, and get a one-page brief.
 - Plain HTML/CSS/JavaScript, no external calls
 - Demo data only; `node *.test.mjs` files hold the checks
 - Open `index.html` in a browser, or serve the folder with any static server
+
+## Static asset versions
+
+After editing local JS or CSS, run `node asset-versions.test.mjs --write` and commit the updated HTML alongside the changes. Run `node --test asset-versions.test.mjs` to detect stale content versions. GitHub Pages serves the checked-in HTML directly. The import maps cover the current static relative imports, with LF-normalized hashes. Existing cached HTML can remain until its own expiry.

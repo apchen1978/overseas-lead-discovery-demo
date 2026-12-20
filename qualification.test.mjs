@@ -57,7 +57,10 @@ const expected = { R1: "ENGAGE_FIRST", R2: "ENGAGE_FIRST", R3: "ENGAGE_FIRST", R
 check(records.length === 12 && Object.keys(expected).length === 12, "twelve examples");
 for (const [id, tier] of Object.entries(expected)) check(qualify(records.find((r) => r.id === id)).tier === tier, `${id} is ${tier}`);
 check(new Set(records.map((r) => qualify(r).tier)).size === TIERS.length, "the examples use every tier: they are no longer all alike");
-check(qualify(records.find((r) => r.id === "R5")).reasons.join() === "NO_PRIMARY_SOURCE", "R5 fails only because its evidence is third-party");
+const directoryLead = records.find(r => r.id === "R5");
+check(directoryLead.originSourcing === "UNKNOWN", "R5 import signals do not confirm origin");
+check(qualify(directoryLead).reasons.join() === "ORIGIN_UNKNOWN,NO_PRIMARY_SOURCE", "R5 needs origin and primary-source checks");
+check(qualify({ ...directoryLead, sources: [{tier:"PRIMARY"}] }).tier === "VERIFY_FIRST", "a contact source alone cannot confirm sourcing");
 check(qualify(records.find((r) => r.id === "R8")).otherFlags.includes("ORIGIN_UNKNOWN"), "R8 is held for category, with its unknown Asia sourcing still shown");
 
 // Summary facts.

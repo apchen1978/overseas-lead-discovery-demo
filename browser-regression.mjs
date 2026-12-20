@@ -67,6 +67,11 @@ try {
       check(await page.eval(NO_HORIZONTAL_SCROLL), `${tag}: sample view has no sideways scrolling`);
       if (width === 1280) next.sample[lang] = await page.eval(TEXT_HASH);
 
+      const directory = await page.eval('document.querySelector("#card-R5").innerText');
+      check(lang === "zh" ? directory.includes("來源地待核實") && directory.includes("誰能核准採購") :
+        directory.includes("origin unverified") && directory.includes("who can approve purchases"),
+        `${tag}: contact route, purchase authority and sourcing evidence stay distinct`);
+
       // The portfolio promises a shortlist. The existing sample action must go straight to its evidence.
       const entry = await page.eval(`(() => {
         const button = document.getElementById("mode-sample");
@@ -93,6 +98,7 @@ try {
       await page.eval(`(() => { const s = document.getElementById('own-country'); s.value = 'GB'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
       await page.settle();
       const own = await page.eval("document.body.innerText");
+      check(!own.includes("產產品類別別"), `${tag}: product heading is not duplicated`);
       check(/CE/.test(own) && /REACH/.test(own), `${tag}: your-list mode shows the market checks for the chosen market`);
       check(lang === "zh" ? /先查證|優先接觸/.test(own) : /verify first|engage first/i.test(own), `${tag}: your-list mode shows tiers`);
       check(await page.eval(NO_HORIZONTAL_SCROLL), `${tag}: your-list mode has no sideways scrolling`);
