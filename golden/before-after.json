@@ -603,6 +603,7 @@
       "q": {
         "tier": "VERIFY_FIRST",
         "reasons": [
+          "ORIGIN_UNKNOWN",
           "NO_PRIMARY_SOURCE"
         ],
         "otherFlags": [],
@@ -1802,6 +1803,7 @@
       "q": {
         "tier": "VERIFY_FIRST",
         "reasons": [
+          "ORIGIN_UNKNOWN",
           "NO_PRIMARY_SOURCE"
         ],
         "otherFlags": [],

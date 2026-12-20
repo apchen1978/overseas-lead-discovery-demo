@@ -377,6 +377,22 @@
     #pick-result p{margin:6px 0}
     @media(max-width:600px){header h1{font-size:22px}.wrap{padding-top:12px}header{padding-bottom:6px}}
   </style>
+<script type="importmap">{
+  "imports": {
+    "./records.js": "./records.js?v=05a53be45262",
+    "./markets.js": "./markets.js?v=743e0bbd38e1",
+    "./category-map.js": "./category-map.js?v=948d4c4db504",
+    "./qualification.js": "./qualification.js?v=b4047317ea22",
+    "./own-list.js": "./own-list.js?v=edf97bb1ec34",
+    "./own-list-copy.js": "./own-list-copy.js?v=4919781abcb7",
+    "./gap-walk-copy.js": "./gap-walk-copy.js?v=9896392922c2",
+    "./own-brief-copy.js": "./own-brief-copy.js?v=3349e41c27cb",
+    "./own-brief.js": "./own-brief.js?v=6b2bb03ab5fe",
+    "./gulf-link-case.js": "./gulf-link-case.js?v=7b302edf3d9b",
+    "./gulf-link-copy.js": "./gulf-link-copy.js?v=dc8e03dec867",
+    "./guide-copy.js": "./guide-copy.js?v=7e22b79e04c9"
+  }
+}</script>
 </head>
 <body>
   <nav class="portfolio-nav" id="portfolio-nav" aria-label="Portfolio navigation"></nav>
@@ -572,7 +588,7 @@
         mapRows: "{n} 家示範紀錄", mapNoRows: "尚無示範紀錄", mapNoneKey: "虛線：只有市場查核清單，尚無示範紀錄", mapRestricted: "另有 {n} 筆為受限制地區的示範紀錄，不列入地圖。", mapAria: "{region}：{n} 家示範紀錄",
         reasons: {
           COMPLIANCE_GATE: "落在合規關卡（例如受全面制裁的司法管轄區）", NOT_A_BUYER: "不是買方（自己生產，是競爭者）", NO_IMPORT_APPETITE: "沒有進口意願",
-          WEAK_CATEGORY: "產品類別契合度弱", NO_ORIGIN_SOURCING: "明確不採購亞洲貨源", IMPORT_UNKNOWN: "進口開放度查無公開資料", ORIGIN_UNKNOWN: "亞洲採購查無公開資料", CATEGORY_UNKNOWN: "產品類別契合度查無公開資料",
+          WEAK_CATEGORY: "產品類別契合度弱", NO_ORIGIN_SOURCING: "明確不採購亞洲貨源", IMPORT_UNKNOWN: "進口開放度查無公開資料", ORIGIN_UNKNOWN: "亞洲採購仍待核實", CATEGORY_UNKNOWN: "產品類別契合度查無公開資料",
           PARTIAL_CATEGORY: "產品類別只部分契合", NO_PRIMARY_SOURCE: "缺少第一手來源（只有第三方或輔助來源）", BUYER_FIT_NOT_STRONG: "買方契合度不夠強", ALL_GATES_CLEAR: "所有關卡通過",
         },
         move: {
@@ -640,7 +656,7 @@
         mapRows: "{n} demo records", mapNoRows: "No demo records yet", mapNoneKey: "Dashed: market checks only, no demo record yet", mapRestricted: "{n} more demo record(s) are from a restricted jurisdiction and are not on the map.", mapAria: "{region}: {n} demo records",
         reasons: {
           COMPLIANCE_GATE: "Compliance gate (for example a comprehensively sanctioned jurisdiction)", NOT_A_BUYER: "Not a buyer (produces in-house; a competitor)", NO_IMPORT_APPETITE: "No import appetite",
-          WEAK_CATEGORY: "Weak category fit", NO_ORIGIN_SOURCING: "Explicitly not sourcing from Asia", IMPORT_UNKNOWN: "Import openness not public", ORIGIN_UNKNOWN: "Asia sourcing not public", CATEGORY_UNKNOWN: "Category fit not public",
+          WEAK_CATEGORY: "Weak category fit", NO_ORIGIN_SOURCING: "Explicitly not sourcing from Asia", IMPORT_UNKNOWN: "Import openness not public", ORIGIN_UNKNOWN: "Asia sourcing unverified", CATEGORY_UNKNOWN: "Category fit not public",
           PARTIAL_CATEGORY: "Category fit is only partial", NO_PRIMARY_SOURCE: "No primary source (only third-party or supporting evidence)", BUYER_FIT_NOT_STRONG: "Buyer fit is not strong", ALL_GATES_CLEAR: "Every gate is clear",
         },
         move: {
@@ -844,6 +860,10 @@
         ? (t("engageMoves")[r.id] || t("move").ENGAGE_FIRST)
         : fill(t("move")[q.tier], { reasons });
       const frontWhy = (localized.why || r.why)[0] || "—";
+      const directoryLead = r.id === "R5" && q.reasons.includes("NO_PRIMARY_SOURCE");
+      const sourcing = directoryLead && r.originSourcing === "UNKNOWN"
+        ? (lang === "zh" ? "有進口線索，來源地待核實" : "Import lead, origin unverified")
+        : lv(r.originSourcing);
       const frontWatch = (localized.whyNot || r.whyNot)[0] || "—";
       el.innerHTML = `
         <div class="card-head">
@@ -857,7 +877,7 @@
             <span class="tag ${signalClass(r.buyerFit)}">${t("buyer")} ${esc(lv(r.buyerFit))}</span>
             <span class="tag ${signalClass(r.categoryFit)}">${t("category")} ${esc(lv(r.categoryFit))}</span>
             <span class="tag ${signalClass(r.importOpenness)}">${t("import")} ${esc(lv(r.importOpenness))}</span>
-            <span class="tag ${signalClass(r.originSourcing)}">${t("asia")} ${esc(lv(r.originSourcing))}</span>
+            <span class="tag ${signalClass(r.originSourcing)}">${t("asia")} ${esc(sourcing)}</span>
             <span class="tag barrier">${t("barrier")} ${esc(lv(r.entryBarrier))}</span>
           </div>
         </div>
@@ -865,6 +885,9 @@
           <div><strong>${t("frontWhy")}</strong><p>${esc(frontWhy)}</p></div>
           <div><strong>${t("frontWatch")}</strong><p>${esc(frontWatch)}</p></div>
         </div>
+        ${directoryLead ? '<p class="first-move">' + (lang === "zh"
+          ? "名錄只提供聯絡線索。請向公司確認是否從亞洲進貨，以及誰能核准採購。"
+          : "The directory offers a contact route only. Ask the company whether it sources from Asia and who can approve purchases.") + '</p>' : ""}
         <p class="first-move">${esc(move)}</p>
         <button class="evidence-toggle" type="button" aria-expanded="false">${t("evidence")}</button>
         <div class="evidence">
@@ -961,8 +984,8 @@
       const lead = priority.record;
       const picked = firstContact === lead.id;
       const evidence = (zh ? zhRecords[lead.id] : lead).why[0];
-      const reason = zh ? "R5 只有第三方進口紀錄，先找公司本身的佐證。" : "R5 has only third-party import records. Verify them with the company.";
-      const question = zh ? "先問 R4：「哪些壁材系列向外採購？由哪個辦公室負責選供應商？」" : "Ask R4: “Which wallcoverings do you source externally, and which office selects suppliers?”";
+      const reason = zh ? "R5 只有第三方進口紀錄。名錄提供聯絡線索，不能證明亞洲貨源或採購權。" : "R5 has only third-party import records. A directory listing establishes neither Asian sourcing nor purchasing authority.";
+      const question = zh ? "先問 R4：「哪些壁材系列向外採購？哪個辦公室選供應商，誰能核准下單？」" : "Ask R4: “Which wallcoverings do you source externally, which office selects suppliers, and who approves orders?”";
       result.innerHTML = '<strong>' + (picked ? (zh ? "先問 R4" : "Start with R4") : (zh ? "R5 先查證，優先問 R4" : "Verify R5 first. Prioritize R4.")) + '</strong><p>' + esc(evidence) + '</p><p>' + reason + '</p><b>' + question + '</b>';
     }
     document.getElementById("first-contact").addEventListener("click", event => {

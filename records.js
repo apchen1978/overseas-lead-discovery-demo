@@ -125,7 +125,7 @@ export const records = [
     buyerFit: "HIGH",
     categoryFit: "STRONG",
     importOpenness: "YES",
-    originSourcing: "CONFIRMED",
+    originSourcing: "UNKNOWN",
     entryBarrier: "LOW",
     why: [
       "Business model is importing wallcoverings; import records appear on third-party trade-intelligence platforms (VERIFICATION_REQUIRED)",
